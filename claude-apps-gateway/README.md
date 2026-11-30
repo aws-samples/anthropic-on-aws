@@ -107,13 +107,13 @@ The IAM policy for the task role looks like:
 }
 ```
 
-`bedrock:CountTokens` is there because the gateway counts tokens through Bedrock's free `CountTokens` API: an aborted request's input tokens, and from 2.1.295 the counts `/context` and large file reads use. It is not load-bearing: when the call fails the gateway logs one warning per upstream and falls back to a `max_tokens:1` invoke, so the tokens are still counted — you just pay for the probe. Two limits are worth knowing before you expect the free path (both verified against Bedrock, us-east-1, 2026-09-15): `CountTokens` accepts only a **bare foundation-model id**, not an inference profile (the gateway strips the `global.`/`us.` prefix itself), and of this example's catalog only `anthropic.claude-haiku-4-5-20251001-v1:0` supports it — `anthropic.claude-opus-5` and `anthropic.claude-sonnet-5` return `ValidationException: The provided model doesn't support counting tokens`. Those two therefore take the fallback whatever the IAM policy says.
+`bedrock:CountTokens` is there because the gateway counts tokens through Bedrock's free `CountTokens` API: an aborted request's input tokens, and from 2.1.295 the counts `/context` and large file reads use. It is not load-bearing: when the call fails the gateway logs one warning per upstream, then falls back to a `max_tokens:1` invoke for an aborted request (so the tokens are still counted, you just pay for the probe) and answers a client's own count with `501`, after which Claude Code counts instead. Two limits are worth knowing before you expect the free path (both verified against Bedrock, us-east-1, 2026-09-15): `CountTokens` accepts only a **bare foundation-model id**, not an inference profile (the gateway strips the `global.`/`us.` prefix itself), and of this example's catalog only `anthropic.claude-haiku-4-5-20251001-v1:0` supports it — `anthropic.claude-opus-5` and `anthropic.claude-sonnet-5` return `ValidationException: The provided model doesn't support counting tokens`. Those two therefore take the fallback whatever the IAM policy says.
 
 The gateway uses **global** cross-region inference profiles (e.g., `global.anthropic.claude-opus-5`), so the IAM prefix is `global.anthropic.*` and any Bedrock region works. Enable Bedrock model access for the models you list; global profiles route to any commercial region, so enable access where global may route. (For data residency, switch the `gateway.yaml` `models:` block and this ARN to a geo prefix — `us.`/`eu.`/`au.`, and `jp.` for some models, since geo coverage varies per model — together; see [`cdk/README.md`](cdk/README.md) "Regions & data residency".)
 
 ### 4. Claude Code versions: one pin, two axes
 
-**This example is built and validated on Claude Code `2.1.299`.** That single version is the
+**This example is built and validated on Claude Code `2.1.326`.** That single version is the
 gateway server: it sets `CLAUDE_VERSION` in [`cdk/scripts/setup.sh`](cdk/scripts/setup.sh) and
 `claudeVersion` in [`cdk/bin/app.ts`](cdk/bin/app.ts), drives the binary download, and is baked
 into the container image. Everything documented in this README describes that version's
@@ -140,6 +140,8 @@ server pin can't deliver, so it's worth telling a fleet about:
 | **v2.1.270** | Honours a `pricing.multiplier` **above 1** (the data-residency correction in §5). Older clients ignore a markup and report `/cost` at list price, even though the gateway's caps and spend records already carry it |
 | **v2.1.287** | `/model` shows every model in an enforced `availableModels` list. Before it, Bedrock startup model checks could collapse the picker to one Opus row — this example's exact config |
 | **v2.1.299** | `forceLoginMethod` from MDM is no longer hidden or replaced by server-managed settings, which this topology always has |
+| **v2.1.305** | OpenTelemetry settings the gateway serves are no longer ignored for a whole session that signed in during first-run setup or on the first start after `/logout` (fixed in 2.1.304, itself a version to skip, below) |
+| **v2.1.323** | A session whose gateway sign-in expired carries on at the next message once the developer signs in again with `/login` in another terminal; before, it kept failing. Matters with this example's one-hour `session.ttl_hours` |
 
 **Two client versions to skip.** **2.1.265** made the undocumented `CLAUDE_CODE_USE_GATEWAY`
 variable force Cloud-gateway sign-in on its own, so machines that set it alongside an API key,
@@ -148,6 +150,11 @@ gateway". v2.1.266 restored the old behaviour with no configuration change neede
 turned tool search on by default behind a gateway, and every request failed where the endpoint
 or gateway rejects it; v2.1.305 retries without it. 2.1.304 has been a `stable` channel release,
 so a fleet that follows `stable` can land on it.
+
+**One client change to plan for: 2.1.326.** Terminal and VS Code sessions with no permission
+mode set start in auto mode, not Manual, while the organization's policy hasn't loaded, and take
+the policy's `defaultMode` once it does. If your developers should start in Manual, set
+`permissions.defaultMode` in the policy rather than relying on the client default.
 
 ### 5. Device management (for pushing settings to developers)
 
@@ -266,8 +273,9 @@ it as a bare tool name.
 
 The `desktop:` block itself holds the Desktop-specific settings that have no CLI
 equivalent. Every key is optional (Desktop applies its own default for anything omitted).
-A value Desktop would reject **fails gateway boot**; a key the pinned gateway's bundled
-Desktop schema doesn't know logs a warning and is sent to Desktop as written. The block
+A value Desktop would reject **fails gateway boot**, and so does a likely typo of a known
+key or sub-key; a key the pinned gateway's bundled Desktop schema doesn't know logs a warning and is
+sent to Desktop as written. The block
 accepts every released Claude Desktop setting and is validated against Desktop's own schema, so the table
 below is the useful subset for a gateway deployment, not the whole accepted set — write any
 key from Claude Desktop's [managed configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration)
@@ -761,7 +769,8 @@ Existing signed-in developers keep working (tokens validate locally). New sign-i
 
 - Server-side web search is disabled through the gateway
 - No Helm chart provided (use a standard Kubernetes Deployment)
-- No admin UI (configuration is the YAML file; redeploy to change it)
+- Admin UI covers spend limits only: in Claude Desktop 4.23118.0 or later, members of `admin.admin_groups`
+  can manage them ([overview](https://code.claude.com/docs/en/claude-apps-gateway)). Other configuration is the YAML file; redeploy to change it
 - One OIDC issuer per gateway instance (multi-tenant needs multiple gateways)
 - CI/CD pipelines cannot authenticate through the gateway (browser SSO required)
 

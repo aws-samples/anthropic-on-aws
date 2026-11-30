@@ -200,7 +200,8 @@ per region global may route to. After that the 403 is gone permanently and the t
 role only ever needs `bedrock:InvokeModel` / `bedrock:InvokeModelWithResponseStream`
 (plus `bedrock:CountTokens`, which the gateway uses for token counts — aborted requests
 from 2.1.260, and `/context` and large file reads from 2.1.295 — for free where Bedrock
-supports it, falling back to a `max_tokens:1` invoke where it doesn't).
+supports it; where it doesn't, the gateway falls back to a `max_tokens:1` invoke for an
+aborted request and answers a client's own count with `501`, so Claude Code counts it).
 This is the **#1 Bedrock-through-gateway failure** and it's easy to miss because IAM
 looks correct.
 
@@ -441,7 +442,7 @@ config, so a fleet that only uses the CLI is never accidentally exposing a Deskt
 base layer to opt in everyone who inherits it. `desktop: {}` alone is enough; the optional
 feature gates (`isLocalDevMcpEnabled`, `banner`, …) are documented on capability 2 in the
 [README](../README.md#claude-desktop-overlay). The gateway server must be on **v2.1.203+**
-(this example pins 2.1.299). The template ships this block commented out —
+(this example pins 2.1.326). The template ships this block commented out —
 [`cdk/gateway.yaml.template`](../cdk/gateway.yaml.template), under the `match: {}` policy.
 
 **Not the same as** `parentSettingsBehavior: "merge"`. That key governs a *different*
@@ -477,19 +478,20 @@ end, but the default still costs you the tab.
 The block is checked at boot against the Claude Desktop schema bundled with the pinned
 gateway. Boot fails — the container exits, ECS restarts it, and the service never
 stabilises — on a recognized key whose value Desktop would reject or silently drop (an
-empty value, a misspelled sub-key inside `banner`), a legacy alias of a current key, a key
-Desktop reads only from MDM such as `bootstrapUrl`, and a key the gateway computes itself
-(the inference connection, the model list, the OTLP relay). A key the bundled schema
-doesn't know at all no longer fails boot on this example's pin (2.1.299; the change landed
-in 2.1.295): the gateway logs `unknown to the apps gateway's bundled Claude Desktop schema
-(it may be newer). Sent to Claude Desktop as written.` and starts. So a misspelled
-top-level key now reaches Desktop instead of stopping the deploy — read the boot log after
-adding one. Later releases tighten this again for some keys, so re-probe when you bump.
+empty value, a new choice in a fixed list of values), a likely typo of a key or sub-key
+you can set (`disable_auto_updates`, `banner.txet`; for a key the error suggests the
+name), a legacy alias of a current key, a key Desktop reads only from MDM such as
+`bootstrapUrl`, a key the gateway computes itself (the inference connection, the model
+list, the OTLP relay), and, from 2.1.300, any key whose name starts with `selfHosted`. A key the bundled schema doesn't know at all, and on this example's pin
+(2.1.326; sub-keys from 2.1.321) most unknown sub-keys inside a known key, doesn't fail
+boot: the gateway logs `unknown to the apps gateway's bundled Claude Desktop schema (it
+may be newer). Sent to Claude Desktop as written.` and starts. Read the boot log after
+adding a key, and re-probe when you bump.
 Probe a new key against the pinned binary before shipping it:
 
 ```bash
-# a bad value fails with `managed.policies[0].desktop invalid:` and names the key;
-# an unknown key logs the warning above and boots
+# a bad value or a likely typo fails with `managed.policies[0].desktop invalid:` and
+# names the key; an unknown key logs the warning above and boots
 claude gateway --config /tmp/probe.yaml
 ```
 

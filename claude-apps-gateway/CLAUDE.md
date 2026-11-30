@@ -37,8 +37,9 @@ The CDK app and `setup.sh` provision the **same** Fargate deployment two ways �
 - **Bedrock IAM needs two ARN families.** Grant `bedrock:InvokeModel` +
   `bedrock:InvokeModelWithResponseStream` + `bedrock:CountTokens` (free token counts: aborted
   requests from 2.1.260, `/context` and large file reads from 2.1.295; where it fails, the
-  gateway falls back to a billable `max_tokens:1` invoke, so it's a cost nicety, not a
-  correctness gate — model coverage is noted in `cdk/lib/claude-gateway-stack.ts`)
+  gateway falls back to a billable `max_tokens:1` invoke for an aborted request, and for a
+  client's own count it answers 501 and Claude Code counts instead, so it's a cost nicety,
+  not a correctness gate — model coverage is noted in `cdk/lib/claude-gateway-stack.ts`)
   on *both* `inference-profile/global.anthropic.*` *and*
   `foundation-model/anthropic.*`. Missing either yields 403s. The gateway uses **global**
   cross-region inference profiles (`global.anthropic.*`) so any Bedrock region works; the
