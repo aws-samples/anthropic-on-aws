@@ -1,6 +1,12 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-11-30
+
+- [Amazon SageMaker AI announces SageMaker AI optimizer, an agent-guided experience to evaluate, improve, and monitor models](https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/) — *AWS What's New* (Sun, 29 Nov 2026 18:56:00 GMT)
+- [AWS Transform for mainframe introduces a modernization build agent (preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/) — *AWS What's New* (Sun, 29 Nov 2026 08:00:00 GMT)
+- [Observations in Amazon CloudWatch for proactive incident detection (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/) — *AWS What's New* (Sun, 29 Nov 2026 08:00:00 GMT)
+
 ## 2026-11-24
 
 - [Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models](https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/) — *AWS Machine Learning Blog* (Tue, 24 Nov 2026 05:01:14 +0000)
