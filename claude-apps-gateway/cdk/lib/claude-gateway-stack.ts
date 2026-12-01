@@ -267,7 +267,8 @@ export class GatewayStack extends cdk.Stack {
         'bedrock:InvokeModelWithResponseStream',
         // From 2.1.260 the gateway counts an ABORTED request's input tokens with
         // Bedrock's free CountTokens API. It is not load-bearing: on failure the
-        // gateway logs one warning and falls back to a max_tokens:1 invoke, so the
+        // gateway logs one warning and falls back to a max_tokens:1 invoke (for a
+        // client's own count it answers 501 and Claude Code counts instead), so the
         // grant buys a free path instead of a billable probe. Verified 2026-09-15:
         // Bedrock's CountTokens takes only a BARE foundation-model id (the gateway
         // strips the global./us. prefix itself), and of this catalog only
