@@ -1,6 +1,14 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-01
+
+- [Claude Managed Agents for Amazon Bedrock is now available in preview](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) — *AWS What's New* (Tue, 01 Dec 2026 16:00:00 GMT)
+- [AWS Greenlight (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview) — *AWS What's New* (Tue, 01 Dec 2026 08:00:00 GMT)
+- [AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/) — *AWS What's New* (Tue, 01 Dec 2026 08:00:00 GMT)
+- [​Introducing AWS Continuum for threats (Gated Preview)](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-threats-gated-preview/) — *AWS What's New* (Tue, 01 Dec 2026 08:00:00 GMT)
+- [Reintroducing AWS Amplify for web apps that go live in under a minute](https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/) — *AWS What's New* (Mon, 30 Nov 2026 08:00:00 GMT)
+
 ## 2026-11-30
 
 - [Amazon SageMaker AI announces SageMaker AI optimizer, an agent-guided experience to evaluate, improve, and monitor models](https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-optimizer-agent-guided/) — *AWS What's New* (Sun, 29 Nov 2026 18:56:00 GMT)
