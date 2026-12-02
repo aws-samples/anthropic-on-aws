@@ -1,6 +1,10 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-02
+
+- [AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/) — *AWS What's New* (Wed, 02 Dec 2026 08:00:00 GMT)
+
 ## 2026-12-01
 
 - [Claude Managed Agents for Amazon Bedrock is now available in preview](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) — *AWS What's New* (Tue, 01 Dec 2026 16:00:00 GMT)
