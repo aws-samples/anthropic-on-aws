@@ -113,7 +113,7 @@ The gateway uses **global** cross-region inference profiles (e.g., `global.anthr
 
 ### 4. Claude Code versions: one pin, two axes
 
-**This example is built and validated on Claude Code `2.1.326`.** That single version is the
+**This example is built and validated on Claude Code `2.1.332`.** That single version is the
 gateway server: it sets `CLAUDE_VERSION` in [`cdk/scripts/setup.sh`](cdk/scripts/setup.sh) and
 `claudeVersion` in [`cdk/bin/app.ts`](cdk/bin/app.ts), drives the binary download, and is baked
 into the container image. Everything documented in this README describes that version's
@@ -142,6 +142,9 @@ server pin can't deliver, so it's worth telling a fleet about:
 | **v2.1.299** | `forceLoginMethod` from MDM is no longer hidden or replaced by server-managed settings, which this topology always has |
 | **v2.1.305** | OpenTelemetry settings the gateway serves are no longer ignored for a whole session that signed in during first-run setup or on the first start after `/logout` (fixed in 2.1.304, itself a version to skip, below) |
 | **v2.1.323** | A session whose gateway sign-in expired carries on at the next message once the developer signs in again with `/login` in another terminal; before, it kept failing. Matters with this example's one-hour `session.ttl_hours` |
+| **v2.1.327** | On Linux, Claude Code no longer sometimes drops back to the shell while it restarts itself at startup, such as after the first sign-in to a gateway |
+| **v2.1.330** | Subagent progress summaries in terminal sessions signed in to a gateway are written from short notes instead of the whole conversation, using far fewer tokens |
+| **v2.1.332** | Better recovery for long conversations that hit a request size limit in a proxy or gateway (the gateway's own is `limits.max_request_bytes`, 32 MiB by default), where every message and `/compact` failed with `413` |
 
 **Two client versions to skip.** **2.1.265** made the undocumented `CLAUDE_CODE_USE_GATEWAY`
 variable force Cloud-gateway sign-in on its own, so machines that set it alongside an API key,
@@ -151,9 +154,11 @@ turned tool search on by default behind a gateway, and every request failed wher
 or gateway rejects it; v2.1.305 retries without it. 2.1.304 has been a `stable` channel release,
 so a fleet that follows `stable` can land on it.
 
-**One client change to plan for: 2.1.326.** Terminal and VS Code sessions with no permission
-mode set start in auto mode, not Manual, while the organization's policy hasn't loaded, and take
-the policy's `defaultMode` once it does. If your developers should start in Manual, set
+**Client changes to plan for: 2.1.326 and 2.1.328.** From 2.1.326, terminal and VS Code
+sessions with no permission mode set start in auto mode, not Manual, while the organization's
+policy hasn't loaded, and take the policy's `defaultMode` once it does. 2.1.328 adds auto mode
+for Claude Opus 4.6 and Sonnet 4.6 behind a gateway, and interactive sessions on them with no
+permission mode start in it. If your developers should start in Manual, set
 `permissions.defaultMode` in the policy rather than relying on the client default.
 
 ### 5. Device management (for pushing settings to developers)
