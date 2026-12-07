@@ -1,6 +1,11 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-07
+
+- [Introducing the new Amazon Bedrock console](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/) — *AWS What's New* (Mon, 07 Dec 2026 15:43:00 GMT)
+- [Build a governed generative AI inference solution on Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/build-a-governed-generative-ai-inference-solution-on-amazon-bedrock/) — *AWS Machine Learning Blog* (Mon, 07 Dec 2026 16:10:22 +0000)
+
 ## 2026-12-02
 
 - [AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/) — *AWS What's New* (Wed, 02 Dec 2026 08:00:00 GMT)
