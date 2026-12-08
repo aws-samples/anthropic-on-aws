@@ -24,3 +24,4 @@ This repo contains a collection of examples and notebooks for using Anthropic on
 - [Claude Tools Chatbot](claude-tools-chatbot/README.md)
 - [Classification with Intercom](classification-with-intercom/README.md)
 - [PDF Knowledge Base with Citations](pdf-knowledge-base-with-citations/README.md)
+- [Human approvals for Claude Managed Agents for Amazon Bedrock](claude-managed-agents-approvals/README.md)
