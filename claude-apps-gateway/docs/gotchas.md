@@ -442,7 +442,7 @@ config, so a fleet that only uses the CLI is never accidentally exposing a Deskt
 base layer to opt in everyone who inherits it. `desktop: {}` alone is enough; the optional
 feature gates (`isLocalDevMcpEnabled`, `banner`, …) are documented on capability 2 in the
 [README](../README.md#claude-desktop-overlay). The gateway server must be on **v2.1.203+**
-(this example pins 2.1.326). The template ships this block commented out —
+(this example pins 2.1.332). The template ships this block commented out —
 [`cdk/gateway.yaml.template`](../cdk/gateway.yaml.template), under the `match: {}` policy.
 
 **Not the same as** `parentSettingsBehavior: "merge"`. That key governs a *different*
@@ -483,7 +483,7 @@ you can set (`disable_auto_updates`, `banner.txet`; for a key the error suggests
 name), a legacy alias of a current key, a key Desktop reads only from MDM such as
 `bootstrapUrl`, a key the gateway computes itself (the inference connection, the model
 list, the OTLP relay), and, from 2.1.300, any key whose name starts with `selfHosted`. A key the bundled schema doesn't know at all, and on this example's pin
-(2.1.326; sub-keys from 2.1.321) most unknown sub-keys inside a known key, doesn't fail
+(2.1.332; sub-keys from 2.1.321) most unknown sub-keys inside a known key, doesn't fail
 boot: the gateway logs `unknown to the apps gateway's bundled Claude Desktop schema (it
 may be newer). Sent to Claude Desktop as written.` and starts. Read the boot log after
 adding a key, and re-probe when you bump.
