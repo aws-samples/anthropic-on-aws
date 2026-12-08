@@ -1,6 +1,11 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-08
+
+- [Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/) — *AWS What's New* (Mon, 07 Dec 2026 08:00:00 GMT)
+- [How CentralSquare builds and tests software with AI-driven development](https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/) — *AWS Machine Learning Blog* (Tue, 08 Dec 2026 19:52:51 +0000)
+
 ## 2026-12-07
 
 - [Introducing the new Amazon Bedrock console](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-new-console-runtime/) — *AWS What's New* (Mon, 07 Dec 2026 15:43:00 GMT)
