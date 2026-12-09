@@ -39,7 +39,7 @@ SHOW = 15  # failing lines shown per check
 OURS = ["0_quickstart/account-setup", "0_quickstart/check-setup", "0_quickstart/first-agent",
         "0_quickstart/migrate-from-claude-platform", "1_infrastructure/custom-tool-runner-image",
         "2_features_and_patterns/approval-workflow", "2_features_and_patterns/skills",
-        "2_features_and_patterns/evaluate-and-improve", "4_manage_and_operate", "tools", "requirements.txt", "README.md"]
+        "2_features_and_patterns/evaluate-and-improve", "3_use_cases", "4_manage_and_operate", "tools", "requirements.txt", "README.md"]
 SCOPE = OURS  # None with --all
 
 

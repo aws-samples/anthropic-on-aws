@@ -38,7 +38,7 @@ when it needs another one, such as the image from `custom-tool-runner-image`.
 | | [governance-and-access](4_manage_and_operate/governance-and-access/) | Six IAM policies, checked with the policy simulator and IAM Access Analyzer |
 | | [production-readiness.md](4_manage_and_operate/production-readiness.md) | A checklist for platform and security teams. No code |
 
-Sections `3_use_cases` (industry use cases) and `5_experimental` come in later PRs. For a smaller approvals sample,
+[3_use_cases](3_use_cases/) (industry use cases) is under construction, and `5_experimental` comes in a later PR. For a smaller approvals sample,
 see [claude-managed-agents-approvals](https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-approvals).
 
 ## Cost
