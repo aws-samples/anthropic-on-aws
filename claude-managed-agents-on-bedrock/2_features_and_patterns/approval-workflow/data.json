@@ -1,0 +1,35 @@
+{
+  "note": "Synthetic data for the approval workflow example. All companies and numbers are made up.",
+  "budgets": {
+    "CC-ENG": {"name": "Engineering", "quarter_budget": 40000, "spent": 25000},
+    "CC-SALES": {"name": "Sales", "quarter_budget": 12000, "spent": 4000},
+    "CC-OPS": {"name": "Operations", "quarter_budget": 10000, "spent": 4000}
+  },
+  "policies": {
+    "software": {"allowed": true, "quotes_required_over": 5000},
+    "travel": {"allowed": true, "quotes_required_over": null},
+    "hardware": {"allowed": true, "quotes_required_over": 5000},
+    "consulting": {"allowed": true, "quotes_required_over": 5000},
+    "training": {"allowed": true, "quotes_required_over": 10000},
+    "gifts": {"allowed": false, "quotes_required_over": null}
+  },
+  "blocked_vendors": ["Pinecrest Supplies"],
+  "requests": [
+    {"request_id": "REQ-101", "cost_center": "CC-ENG", "category": "software", "vendor": "Brightline Software",
+     "amount": 1200, "quotes": 1, "description": "Team licences for a diagramming tool"},
+    {"request_id": "REQ-102", "cost_center": "CC-SALES", "category": "travel", "vendor": "Skyway Travel",
+     "amount": 3400, "quotes": 0, "description": "Flights and hotel for a customer workshop"},
+    {"request_id": "REQ-103", "cost_center": "CC-ENG", "category": "hardware", "vendor": "Granite Hardware",
+     "amount": 18000, "quotes": 3, "description": "Twelve build servers"},
+    {"request_id": "REQ-104", "cost_center": "CC-OPS", "category": "consulting", "vendor": "Granite Advisory",
+     "amount": 5500, "quotes": 1, "description": "Warehouse layout review"},
+    {"request_id": "REQ-105", "cost_center": "CC-SALES", "category": "gifts", "vendor": "Maple Gifts",
+     "amount": 300, "quotes": 0, "description": "Holiday gift baskets for customers"},
+    {"request_id": "REQ-106", "cost_center": "CC-OPS", "category": "software", "vendor": "Cirrus Cloud Ltd",
+     "amount": 4800, "quotes": 2, "description": "Annual subscription for a shift-planning service"},
+    {"request_id": "REQ-107", "cost_center": "CC-ENG", "category": "training", "vendor": "Harbor Training",
+     "amount": 2000, "quotes": 1, "description": "Two seats on a security course"},
+    {"request_id": "REQ-108", "cost_center": "CC-ENG", "category": "hardware", "vendor": "Pinecrest Supplies",
+     "amount": 2600, "quotes": 2, "description": "Docking stations"}
+  ]
+}

@@ -25,3 +25,4 @@ This repo contains a collection of examples and notebooks for using Anthropic on
 - [Classification with Intercom](classification-with-intercom/README.md)
 - [PDF Knowledge Base with Citations](pdf-knowledge-base-with-citations/README.md)
 - [Human approvals for Claude Managed Agents for Amazon Bedrock](claude-managed-agents-approvals/README.md)
+- [Claude Managed Agents on Amazon Bedrock: examples](claude-managed-agents-on-bedrock/README.md)

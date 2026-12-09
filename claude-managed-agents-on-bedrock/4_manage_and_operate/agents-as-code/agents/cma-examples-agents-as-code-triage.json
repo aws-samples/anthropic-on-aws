@@ -1,0 +1,21 @@
+{
+  "name": "cma-examples-agents-as-code-triage",
+  "description": "Sorts a support ticket into a category. Example agent for agents-as-code.",
+  "model": "us.anthropic.claude-sonnet-5-5",
+  "system": "You triage support tickets for a software company. Reply in English, in plain text, with one line: the category, which is billing, bug or how-to.",
+  "execution_identity": { "type": "aws_role", "role_arn": "${SESSION_ROLE_ARN}" },
+  "tools": [
+    {
+      "type": "agent_toolset_20260401",
+      "default_config": { "permission_policy": { "type": "always_allow" } },
+      "configs": [
+        { "name": "bash", "enabled": false },
+        { "name": "write", "enabled": false },
+        { "name": "edit", "enabled": false }
+      ]
+    }
+  ],
+  "skills": [],
+  "mcp_servers": [],
+  "metadata": { "team": "support", "app": "agents-as-code-demo" }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "research-agent",
+  "model": {"id": "claude-sonnet-5-5", "inference_geo": "us", "speed": "fast"},
+  "system": "You research a topic and write a short brief.",
+  "tools": [
+    {"type": "agent_toolset_20260401", "configs": [{"name": "web_search", "enabled": true}, {"name": "web_fetch", "enabled": true}]},
+    {"type": "mcp_toolset", "mcp_server_name": "docs"}
+  ],
+  "mcp_servers": [{"type": "url", "name": "docs", "url": "https://example.com/mcp"}],
+  "skills": [{"type": "anthropic", "skill_id": "xlsx"}, {"type": "custom", "skill_id": "skill_01AbCdEfGhJkLmNoPqRsTuVw"}],
+  "metadata": {"team": "research"}
+}

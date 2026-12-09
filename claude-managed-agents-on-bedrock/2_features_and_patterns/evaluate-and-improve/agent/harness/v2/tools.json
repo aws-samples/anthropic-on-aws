@@ -1,0 +1,36 @@
+[
+  {"type": "agent_toolset_20260401", "default_config": {"permission_policy": {"type": "always_allow"}}},
+  {
+    "type": "custom",
+    "name": "list_files",
+    "description": "List the files in the dataroom.",
+    "input_schema": {"type": "object", "properties": {}}
+  },
+  {
+    "type": "custom",
+    "name": "read_file",
+    "description": "Read one file from the dataroom.",
+    "input_schema": {
+      "type": "object",
+      "properties": {"path": {"type": "string", "description": "The file's path, as list_files shows it."}},
+      "required": ["path"]
+    }
+  },
+  {
+    "type": "custom",
+    "name": "submit_answer",
+    "description": "Submit your final answer to the question.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "value": {"type": ["number", "string", "null"], "description": "The answer: a number or a short label that is the company's figure for the entity, period and basis the question asks about. null when status is unknown. Never an estimate, interpolation, proxy, or a figure for only part of the entity or period."},
+        "unit": {"type": "string", "description": "The unit of the value, such as usd_m, percent, months, count or label."},
+        "status": {"type": "string", "enum": ["reported", "derived", "unknown"],
+                   "description": "reported: a file states it. derived: you computed it from reported figures by a method that matches the question's entity, period and basis exactly; not an interpolation, extrapolation, annualization, run-rate, proxy or partial-scope component. unknown: the dataroom does not support an answer, including when the only available figure is an estimate or covers a different entity or period; value is then null."},
+        "sources": {"type": "array", "items": {"type": "string"}, "description": "Paths of the files that support the answer."},
+        "explanation": {"type": "string", "description": "One to three sentences on how you got the answer."}
+      },
+      "required": ["value", "status", "sources", "explanation"]
+    }
+  }
+]

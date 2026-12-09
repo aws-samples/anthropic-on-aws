@@ -1,0 +1,124 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StartSessionsOfOneAgentOnOneRuntime",
+      "Effect": "Allow",
+      "Action": "bedrock:CreateAnthropicSession",
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-session/*",
+        "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/agent_011CZkZAtmR3yMPDzynEDxu7",
+        "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/cma_tool_runner-a1b2c3d4e5"
+      ]
+    },
+    {
+      "Sid": "AttachMemoryStoresReadOnly",
+      "Effect": "Allow",
+      "Action": "bedrock:CreateAnthropicSession",
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-memory-store/*",
+      "Condition": {
+        "StringEquals": {
+          "bedrock:AnthropicMemoryStoreAccess": "ReadOnly"
+        }
+      }
+    },
+    {
+      "Sid": "WorkItsSessions",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetAnthropicSession",
+        "bedrock:DeleteAnthropicSession",
+        "bedrock:SendAnthropicSessionEvents",
+        "bedrock:GetAnthropicSessionEvents",
+        "bedrock:GetAnthropicSessionEventsWithResponseStream"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-session/*"
+    },
+    {
+      "Sid": "TagItsSessionsForApproval",
+      "Effect": "Allow",
+      "Action": "bedrock:TagResource",
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-session/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/needs-approval": "true"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "needs-approval"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "NoOverrideModel",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateAnthropicSession",
+        "bedrock:UpdateAnthropicSession"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/agent_011CZkZAtmR3yMPDzynEDxu7",
+      "Condition": {
+        "Bool": {
+          "bedrock:AnthropicAgentsOverrideModel": "true"
+        }
+      }
+    },
+    {
+      "Sid": "NoOverrideSystem",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateAnthropicSession",
+        "bedrock:UpdateAnthropicSession"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/agent_011CZkZAtmR3yMPDzynEDxu7",
+      "Condition": {
+        "Bool": {
+          "bedrock:AnthropicAgentsOverrideSystem": "true"
+        }
+      }
+    },
+    {
+      "Sid": "NoOverrideTools",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateAnthropicSession",
+        "bedrock:UpdateAnthropicSession"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/agent_011CZkZAtmR3yMPDzynEDxu7",
+      "Condition": {
+        "Bool": {
+          "bedrock:AnthropicAgentsOverrideTools": "true"
+        }
+      }
+    },
+    {
+      "Sid": "NoOverrideSkills",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateAnthropicSession",
+        "bedrock:UpdateAnthropicSession"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/agent_011CZkZAtmR3yMPDzynEDxu7",
+      "Condition": {
+        "Bool": {
+          "bedrock:AnthropicAgentsOverrideSkills": "true"
+        }
+      }
+    },
+    {
+      "Sid": "NoOverrideMcpServers",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateAnthropicSession",
+        "bedrock:UpdateAnthropicSession"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/agent_011CZkZAtmR3yMPDzynEDxu7",
+      "Condition": {
+        "Bool": {
+          "bedrock:AnthropicAgentsOverrideMcpServers": "true"
+        }
+      }
+    }
+  ]
+}

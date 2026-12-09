@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListAgentsInTheProject",
+      "Effect": "Allow",
+      "Action": "bedrock:ListAnthropicAgents",
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default"
+    },
+    {
+      "Sid": "ManageAgentsInTheProject",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateAnthropicAgent",
+        "bedrock:UpdateAnthropicAgent",
+        "bedrock:GetAnthropicAgent",
+        "bedrock:ListAnthropicAgentVersions",
+        "bedrock:ArchiveAnthropicAgent"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/*"
+    },
+    {
+      "Sid": "GiveAgentsOnlyTheseModels",
+      "Effect": "Allow",
+      "Action": ["bedrock:CreateAnthropicAgent", "bedrock:UpdateAnthropicAgent"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-sonnet-5-5",
+        "arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-haiku-5-5"
+      ]
+    },
+    {
+      "Sid": "PassOneSessionRoleToAgents",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::111122223333:role/ClaudeManagedAgentsSessionRole",
+      "Condition": {
+        "StringEquals": { "iam:PassedToService": "bedrock.amazonaws.com" },
+        "ArnLike": { "iam:AssociatedResourceArn": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-agent/*" }
+      }
+    }
+  ]
+}

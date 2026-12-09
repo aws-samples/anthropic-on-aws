@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListEveryProject",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:ListAnthropicAgents",
+        "bedrock:ListAnthropicSessions",
+        "bedrock:ListAnthropicMemoryStores"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/*"
+    },
+    {
+      "Sid": "ReadByNameNotByWildcard",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetAnthropicAgent",
+        "bedrock:ListAnthropicAgentVersions",
+        "bedrock:GetAnthropicSession",
+        "bedrock:GetAnthropicSessionEvents",
+        "bedrock:GetAnthropicSessionEventsWithResponseStream",
+        "bedrock:GetAnthropicSessionThreads",
+        "bedrock:GetAnthropicSessionThread",
+        "bedrock:GetAnthropicSessionThreadEvents",
+        "bedrock:GetAnthropicSessionThreadEventsWithResponseStream",
+        "bedrock:GetAnthropicMemoryStore",
+        "bedrock:GetAnthropicMemories",
+        "bedrock:GetAnthropicMemory",
+        "bedrock:GetAnthropicMemoryVersions",
+        "bedrock:GetAnthropicMemoryVersion",
+        "bedrock:ListTagsForResource"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:111122223333:project/*/anthropic-agent/*",
+        "arn:aws:bedrock:us-east-1:111122223333:project/*/anthropic-session/*",
+        "arn:aws:bedrock:us-east-1:111122223333:project/*/anthropic-memory-store/*"
+      ]
+    },
+    {
+      "Sid": "ReadTheEncryptionConfiguration",
+      "Effect": "Allow",
+      "Action": "bedrock:GetAnthropicEncryptionConfiguration",
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/*/anthropic-encryption-configuration/default"
+    }
+  ]
+}

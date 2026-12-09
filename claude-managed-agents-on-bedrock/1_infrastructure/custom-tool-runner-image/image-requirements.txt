@@ -1,0 +1,6 @@
+# Python packages in the image's venv. Pinned, so a rebuild gives the same tools; the image tag is what an
+# agent version does not pin.
+pandas==3.1.2
+numpy==2.4.6
+python-dateutil==4.0.0
+tzdata==2026.6

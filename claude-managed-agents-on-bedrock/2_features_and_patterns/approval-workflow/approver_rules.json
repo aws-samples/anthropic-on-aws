@@ -1,0 +1,8 @@
+{
+  "note": "What the approver decides when approve.py runs without --interactive. The first matching rule wins.",
+  "rules": [
+    {"match": {"vendor": "Cirrus Cloud Ltd"}, "result": "deny",
+     "deny_message": "Cirrus Cloud Ltd's contract is under legal review. Do not record this purchase."},
+    {"match": {}, "result": "allow"}
+  ]
+}
