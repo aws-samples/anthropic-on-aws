@@ -1,0 +1,5 @@
+metric,value,status,note
+net_revenue_retention,118%,management_estimate,Sales planning estimate. Finance has not validated it; it leaves out two downsold accounts.
+gross_revenue_retention,88%,finance_validated,
+logo_retention,93%,finance_validated,Counted by legal entity.
+cac_payback_months,,not_provided,Requested in the Q&A log. No source schedule in the dataroom.

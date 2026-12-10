@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TwoModelsInOneProject",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-sonnet-5-5",
+        "arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-haiku-5-5",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-5-5",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5",
+        "arn:aws:bedrock:us-east-1:111122223333:project/default"
+      ]
+    },
+    {
+      "Sid": "OneToolRunner",
+      "Effect": "Allow",
+      "Action": ["bedrock-agentcore:InvokeAgentRuntime", "bedrock-agentcore:StopRuntimeSession"],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/cma_tool_runner-a1b2c3d4e5",
+        "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/cma_tool_runner-a1b2c3d4e5/runtime-endpoint/*"
+      ]
+    }
+  ]
+}

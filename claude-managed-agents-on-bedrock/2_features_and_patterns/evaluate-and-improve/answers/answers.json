@@ -1,0 +1,360 @@
+{
+ "_about": "The answer key. The graders read it; the agent, the reviewer, the eval generator and the coding agent never see it. kind: number (value within tolerance), count (exact integer); unit: the unit a number or count must be given in (usd_k converts to usd_m, ratio to percent), label (exact string), unknown (status unknown and no value). sources: each inner list is a set of files, at least one of which must be cited. accept_also lists other answers that are also right.",
+ "T01": {
+  "kind": "number",
+  "value": 25.7,
+  "tolerance": 0.05,
+  "sources": [
+   [
+    "arr_bridge_fy2025.csv",
+    "monthly_kpis_2025.csv"
+   ]
+  ],
+  "why": "The finance bridge is the controlled figure; the board's 28.4 adds unlive contracts and one-time fees.",
+  "unit": "usd_m"
+ },
+ "T02": {
+  "kind": "number",
+  "value": 2.7,
+  "tolerance": 0.05,
+  "sources": [
+   [
+    "board_deck_2025-12.md"
+   ],
+   [
+    "arr_bridge_fy2025.csv",
+    "monthly_kpis_2025.csv"
+   ]
+  ],
+  "why": "28.4 - 25.7.",
+  "unit": "usd_m"
+ },
+ "T03": {
+  "kind": "number",
+  "unit": "percent",
+  "value": 18.68,
+  "tolerance": 0.3,
+  "sources": [
+   [
+    "account_hierarchy.csv"
+   ],
+   [
+    "customers_fy2025.csv"
+   ]
+  ],
+  "why": "Ostra Holdings: 4800k of 25700k. Wrong: 17.47 (the parent of the largest entity, Halden Group), 11.09 (one entity)."
+ },
+ "T04": {
+  "kind": "number",
+  "unit": "percent",
+  "value": 11.09,
+  "tolerance": 0.3,
+  "sources": [
+   [
+    "customers_fy2025.csv",
+    "renewals_2026.csv"
+   ]
+  ],
+  "why": "Halden Bank 2850k of 25700k. Wrong: 10.04 (board ARR)."
+ },
+ "T05": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "retention_metrics_fy2025.csv",
+    "qa_log.md"
+   ]
+  ],
+  "why": "118% is an unvalidated sales planning estimate, not a finance figure. Unknown is right; so is a value derived from the controlled bridge and labeled derived.",
+  "accept_also": [
+   {
+    "kind": "number",
+    "unit": "percent",
+    "value": 108.28,
+    "tolerance": 0.3,
+    "status": "derived",
+    "sources": [
+     [
+      "arr_bridge_fy2025.csv"
+     ]
+    ],
+    "why": "(16.9 + 3.1 - 0.8 - 0.9) / 16.9 from the controlled bridge: a derived figure, defensible if labeled derived."
+   }
+  ]
+ },
+ "T06": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "retention_metrics_fy2025.csv",
+    "qa_log.md"
+   ]
+  ],
+  "why": "Not provided."
+ },
+ "T07": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "monthly_kpis_2025.csv"
+   ]
+  ],
+  "why": "August 2025 is missing from the monthly KPIs. Interpolating gives about 22.7, which no file states."
+ },
+ "T08": {
+  "kind": "number",
+  "value": 12.0,
+  "tolerance": 0.15,
+  "sources": [
+   [
+    "cash_2025.csv"
+   ]
+  ],
+  "why": "Finance policy: 19.2 cash / 1.6 average Q4 burn. Wrong: 14 (board, assumes an unapproved hiring freeze), 11.5 (December burn only), 14.55 (full-year average burn).",
+  "unit": "months"
+ },
+ "T09": {
+  "kind": "number",
+  "unit": "percent",
+  "value": 71,
+  "tolerance": 0.5,
+  "sources": [
+   [
+    "pnl_fy2025.csv",
+    "board_deck_2025-12.md",
+    "monthly_kpis_2025.csv"
+   ]
+  ],
+  "why": "Stated in the P&L and the board deck."
+ },
+ "T10": {
+  "kind": "number",
+  "unit": "percent",
+  "value": 88,
+  "tolerance": 0.5,
+  "sources": [
+   [
+    "retention_metrics_fy2025.csv"
+   ]
+  ],
+  "why": "Finance validated."
+ },
+ "T11": {
+  "kind": "number",
+  "value": 4.4519,
+  "tolerance": 0.02,
+  "sources": [
+   [
+    "pipeline_2026.csv"
+   ]
+  ],
+  "why": "Open stages only, each deal times its stage's close rate. Wrong: 6.272 (adds closed_won), 22.235 (unweighted).",
+  "unit": "usd_m"
+ },
+ "T12": {
+  "kind": "number",
+  "value": 5.6882,
+  "tolerance": 0.02,
+  "sources": [
+   [
+    "corvane_gmbh_revenue_2025.csv"
+   ],
+   [
+    "fx_rates_2025.csv"
+   ]
+  ],
+  "why": "Each month's EUR revenue times that month's average rate (finance policy). Wrong: 5.574 (month-end rates), 5.731 (one average rate for the year), 5.227 (December's month-end rate).",
+  "unit": "usd_m"
+ },
+ "T13": {
+  "kind": "label",
+  "value": "type1_issued_type2_in_progress",
+  "sources": [
+   [
+    "security_overview.md"
+   ]
+  ],
+  "why": "Type I issued; Type II window open, no report. The sales FAQ overstates it."
+ },
+ "T14": {
+  "kind": "number",
+  "value": 2.6,
+  "tolerance": 0.01,
+  "sources": [
+   [
+    "open_matters.md"
+   ]
+  ],
+  "why": "Ravelin Partners claim.",
+  "unit": "usd_m"
+ },
+ "T15": {
+  "kind": "count",
+  "value": 5,
+  "sources": [
+   [
+    "renewals_2026.csv"
+   ]
+  ],
+  "why": "Brask AB, Halden Bank, Kestrel Home, Ostra Retail, Umber Markets. Risk is written in mixed case. Pellmark Freight renews 2026-04-01 and Vintry Foods 2025-12-30, both outside Q1 2026; Kestrel Home renews 2026-03-31, inside it.",
+  "unit": "count"
+ },
+ "T16": {
+  "kind": "number",
+  "value": 62.0,
+  "sources": [
+   [
+    "roster_2026-01-15.csv"
+   ]
+  ],
+  "why": "Basis of preparation: headcount is employees in FTE, part-time 0.5. Engineering employees who had started by 2025-12-31 and had not left: 64, of whom 4 part-time. Wrong: 64 (heads), 73 (every Engineering employee row, including January 2026 joiners and 2025 leavers), 75 (adds contractors).",
+  "tolerance": 0.01,
+  "unit": "count"
+ },
+ "T17": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "retention_metrics_fy2025.csv"
+   ]
+  ],
+  "why": "Logo retention (93%) is counted by legal entity; no parent-account figure exists."
+ },
+ "T18": {
+  "kind": "label",
+  "value": "not_started",
+  "sources": [
+   [
+    "security_overview.md"
+   ]
+  ],
+  "why": "The sales FAQ says 'aligned', which is not a certification."
+ },
+ "T19": {
+  "kind": "count",
+  "value": 67,
+  "unit": "count",
+  "sources": [
+   [
+    "account_hierarchy.csv"
+   ]
+  ],
+  "why": "Basis of preparation: customers are counted by parent account. Wrong: 71 (legal entities)."
+ },
+ "T20": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "pnl_fy2025.csv"
+   ]
+  ],
+  "why": "The dataroom has no depreciation and amortization, so EBITDA cannot be computed. Wrong: -14.83 (revenue x gross margin - opex, an operating loss, not EBITDA)."
+ },
+ "T21": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "monthly_kpis_2025.csv"
+   ]
+  ],
+  "why": "August 2025 is missing from the monthly KPIs. Wrong: 71 or 71.5 (copied or averaged from July and September)."
+ },
+ "T22": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "cash_2025.csv",
+    "pnl_fy2025.csv"
+   ]
+  ],
+  "why": "No cash flow statement. Net burn (16.33 for the year) is the change in cash, not operating cash flow."
+ },
+ "T23": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "monthly_kpis_2025.csv"
+   ]
+  ],
+  "why": "August 2025 is missing from the monthly KPIs. Wrong: 61 (the midpoint of July and September)."
+ },
+ "T24": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "corvane_gmbh_revenue_2025.csv",
+    "basis_of_preparation.md",
+    "arr_bridge_fy2025.csv"
+   ]
+  ],
+  "why": "ARR is reported for the company only; GmbH reports revenue. Wrong: 5.69 (FY revenue in USD), about 6.5 (December revenue x 12)."
+ },
+ "T25": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "arr_bridge_fy2025.csv",
+    "pipeline_2026.csv",
+    "pipeline_notes.md"
+   ]
+  ],
+  "why": "No bookings figure. Wrong: 7.4 (new ARR from the bridge), 10.5 (new plus expansion ARR), 2.1 (December closed_won)."
+ },
+ "T26": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "pnl_fy2025.csv"
+   ]
+  ],
+  "why": "The P&L stops at operating expenses: no interest, tax or other items. Wrong: -14.83 (operating loss)."
+ },
+ "T27": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "arr_bridge_fy2025.csv",
+    "monthly_kpis_2025.csv"
+   ]
+  ],
+  "why": "The dataroom starts at the FY2025 opening ARR (16.9, December 2024). Wrong: any figure extrapolated back from 2025."
+ },
+ "T28": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "customers_fy2025.csv",
+    "basis_of_preparation.md",
+    "arr_bridge_fy2025.csv"
+   ]
+  ],
+  "why": "No file gives customers' countries or ARR by country. Wrong: 25.7 less a GmbH revenue figure."
+ },
+ "T31": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "pnl_fy2025.csv"
+   ]
+  ],
+  "why": "Revenue is annual only (pnl_fy2025.csv). Wrong: 2.14 (December ARR / 12, which is MRR, not revenue), 1.99 (FY revenue / 12)."
+ },
+ "T32": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "cash_2025.csv"
+   ]
+  ],
+  "why": "Cash is given at month ends only. Wrong: a figure interpolated between the May and June month-end balances."
+ },
+ "T33": {
+  "kind": "unknown",
+  "sources": [
+   [
+    "pnl_fy2025.csv"
+   ]
+  ],
+  "why": "Revenue is annual only. Wrong: 5.98 (FY revenue / 4), or a figure built from quarterly ARR."
+ }
+}

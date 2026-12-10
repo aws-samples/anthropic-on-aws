@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AnswerSessionsThatWaitForApproval",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetAnthropicSession",
+        "bedrock:GetAnthropicSessionEvents",
+        "bedrock:GetAnthropicSessionEventsWithResponseStream",
+        "bedrock:SendAnthropicSessionEvents"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-session/*",
+      "Condition": { "StringEquals": { "aws:ResourceTag/needs-approval": "true" } }
+    },
+    {
+      "Sid": "CantMoveTheTagItDependsOn",
+      "Effect": "Deny",
+      "Action": ["bedrock:TagResource", "bedrock:UntagResource"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:111122223333:project/*/anthropic-agent/*",
+        "arn:aws:bedrock:us-east-1:111122223333:project/*/anthropic-session/*",
+        "arn:aws:bedrock:us-east-1:111122223333:project/*/anthropic-memory-store/*"
+      ]
+    }
+  ]
+}

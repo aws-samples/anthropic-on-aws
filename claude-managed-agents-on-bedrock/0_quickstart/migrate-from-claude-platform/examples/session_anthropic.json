@@ -1,0 +1,15 @@
+{
+  "agent": "agent_011CZkZAtmR3yMPDzynEDxu7",
+  "environment_id": "env_011CZkZAtmR3yMPDzynEDxu7",
+  "vault_ids": ["vlt_011CZkZAtmR3yMPDzynEDxu7"],
+  "budget": {"type": "limit", "max_list_cost": {"currency": "USD", "amount": "10"}},
+  "resources": [
+    {"type": "file", "file_id": "file_011CZkZAtmR3yMPDzynEDxu7", "mount_path": "calc.py"},
+    {"type": "github_repository", "url": "https://github.com/octocat/Hello-World", "authorization_token": "<token>", "mount_path": "/workspace/repo"}
+  ],
+  "initial_events": [
+    {"type": "user.message", "content": [{"type": "document", "source": {"type": "file", "file_id": "file_011CZkZAtmR3yMPDzynEDxu7"}}]},
+    {"type": "user.define_outcome", "description": "A brief on the topic", "rubric": {"type": "text", "content": "Cites three sources."}}
+  ],
+  "title": "Research brief"
+}

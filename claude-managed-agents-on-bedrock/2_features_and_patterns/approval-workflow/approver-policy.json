@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "ReadAndAnswerSessions",
+    "Effect": "Allow",
+    "Action": [
+      "bedrock:GetAnthropicSession",
+      "bedrock:GetAnthropicSessionEvents",
+      "bedrock:GetAnthropicSessionEventsWithResponseStream",
+      "bedrock:SendAnthropicSessionEvents"
+    ],
+    "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-session/*"
+  }, {
+    "Sid": "ReadTheLedger",
+    "Effect": "Allow",
+    "Action": ["bedrock:GetAnthropicMemories", "bedrock:GetAnthropicMemory", "bedrock:GetAnthropicMemoryVersions"],
+    "Resource": "arn:aws:bedrock:us-east-1:111122223333:project/default/anthropic-memory-store/*"
+  }]
+}

@@ -1,0 +1,15 @@
+# Strings a candidate harness must not contain, one per line, matched without case. loop.py adds the answer
+# values and the dataroom's file names itself. Replace this list when you use the loop on your own agent.
+# Customer and counterparty names in the dataroom:
+Halden
+Ostra
+Pellmark
+Vintry
+Kestrel
+Arbor
+Brask
+Ravelin
+# What the test questions ask about, which no train run shows:
+August
+2025-08
+EBITDA
