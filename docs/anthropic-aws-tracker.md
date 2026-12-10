@@ -1,6 +1,10 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-10
+
+- [Amazon Neptune announces NeptuneMemory, open source persistent memory for AI agents](https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/) — *AWS What's New* (Thu, 10 Dec 2026 17:07:00 GMT)
+
 ## 2026-12-08
 
 - [Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/) — *AWS What's New* (Mon, 07 Dec 2026 08:00:00 GMT)
