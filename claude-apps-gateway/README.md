@@ -775,9 +775,32 @@ Existing signed-in developers keep working (tokens validate locally). New sign-i
 - Server-side web search is disabled through the gateway
 - No Helm chart provided (use a standard Kubernetes Deployment)
 - Admin UI covers spend limits only: in Claude Desktop 4.23118.0 or later, members of `admin.admin_groups`
-  can manage them ([overview](https://code.claude.com/docs/en/claude-apps-gateway)). Other configuration is the YAML file; redeploy to change it
+  can manage them ([overview](https://code.claude.com/docs/en/claude-apps-gateway)). Other configuration is the YAML file; redeploy to change it.
+  The [related sample](#related-sample-admin-center-and-add-ons) shows one way to edit and redeploy it from a web console
 - One OIDC issuer per gateway instance (multi-tenant needs multiple gateways)
 - CI/CD pipelines cannot authenticate through the gateway (browser SSO required)
+
+---
+
+## Related sample: Admin Center and add-ons
+
+[Governance for Claude apps gateway on AWS](https://github.com/aws-samples/sample-governance-for-claude-apps-gateway-on-aws)
+is a separate aws-samples repository. It starts from this sample and adds an example web Admin Center and optional
+add-ons for running Claude Code and Claude Desktop across an organization on Amazon Bedrock. It is sample code too,
+maintained in its own repository. The [official docs](https://code.claude.com/docs/en/claude-apps-gateway) remain the
+reference for gateway behavior, and the Admin Center expects Amazon Cognito as the identity provider.
+
+- **People and offboarding:** everyone in the user pool with their groups, the policy that applies to them, spend and
+  last seen; suspend or remove a person
+- **Policies by group:** edit `managed.policies` (models, default model, permission mode, Claude Desktop settings),
+  check the draft against the gateway, then publish, build and deploy, with a history of each deploy
+- **Spend limits:** daily, weekly or monthly caps per group and per person through the gateway's admin API, and
+  requests for a higher cap with rules for automatic approval
+- **Usage and cost:** tokens and estimated spend by model and person from Claude Code telemetry, and per request from
+  the Amazon Bedrock model invocation log
+- **Audit and health:** searchable gateway audit events, request outcomes and latency, and Claude client versions
+- **Network:** the internal load balancer used here, or an internet-facing one behind AWS WAF for Claude Desktop
+- **Add-ons:** web search through Amazon Bedrock AgentCore, and an Amazon Bedrock guardrail
 
 ---
 
@@ -792,3 +815,4 @@ Existing signed-in developers keep working (tokens validate locally). New sign-i
 | Deployment & ops | https://code.claude.com/docs/en/claude-apps-gateway-deploy |
 | Spend limits | https://code.claude.com/docs/en/claude-apps-gateway-spend-limits |
 | CDK stack (this repo) | [`cdk/`](cdk/) |
+| Admin Center and add-ons (related sample, separate repo) | [Governance for Claude apps gateway on AWS](https://github.com/aws-samples/sample-governance-for-claude-apps-gateway-on-aws) |
