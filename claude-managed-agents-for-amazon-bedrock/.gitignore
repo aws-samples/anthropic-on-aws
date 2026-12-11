@@ -1,0 +1,10 @@
+# Downloaded by common/get_tool_runner.sh: AWS Content, not part of this repo
+common/tool_runner/
+.env
+.venv/
+node_modules/
+.DS_Store
+0_quickstart/0_1_first_agent_local/workspace/
+0_quickstart/0_1_first_agent_local/logs/
+cdk.out/
+__pycache__/

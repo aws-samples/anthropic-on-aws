@@ -1,0 +1,294 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Claude Managed Agents on Amazon Bedrock (preview, us-west-2) quickstart: the IAM roles for a
+  first agent whose tools run on an AgentCore Runtime. Deploy once, as someone who can create IAM
+  roles. Everything else in the quickstart runs as the roles this stack creates. Policies follow
+  the preview's account setup guide (2026-11-01 drop), with the action names renamed on Nov 22.
+
+Parameters:
+  TrustedPrincipalArn:
+    Type: String
+    Default: ""
+    # Checked before any stack is created, so a placeholder fails at once and leaves nothing behind.
+    AllowedPattern: "^$|^arn:aws[a-z-]*:iam::[0-9]{12}:(user|role)/.+$"
+    ConstraintDescription: must be the full ARN of an IAM user or role, or empty
+    Description: >
+      The IAM user or role that runs the quickstart (for example your SSO role's ARN). It can then
+      assume the two caller roles below with no policy of its own. Leave empty to trust the whole
+      account; then whoever runs the quickstart needs sts:AssumeRole on both roles in its own policy.
+  NameSuffix:
+    Type: String
+    Default: ""
+    AllowedPattern: "^[A-Za-z0-9]{0,12}$"
+    Description: Added to every role name. Leave empty unless these role names already exist.
+  RuntimeName:
+    Type: String
+    Default: cma_tool_runner
+    AllowedPattern: "^[a-zA-Z][a-zA-Z0-9_]{0,40}$"
+    Description: The AgentCore Runtime the quickstart creates. Letters, digits, and underscores only.
+  RepositoryName:
+    Type: String
+    Default: cma-tool-runner
+    AllowedPattern: "^cma-[a-z0-9-]{1,60}$"
+    Description: The ECR repository for the tool runner image. Must start with cma-.
+
+Conditions:
+  TrustAccount: !Equals [!Ref TrustedPrincipalArn, ""]
+
+Resources:
+  # The role Claude Managed Agents assumes for each session: the model and your runtime, no data.
+  SessionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "ClaudeManagedAgentsPreviewInferenceServiceRole${NameSuffix}"
+      MaxSessionDuration: 3600
+      # The service assumes only session roles that carry one of these tags.
+      Tags:
+        - { Key: CMAExecutionRole, Value: enabled }
+        - { Key: ManagedAgentsExecutionRole, Value: enabled }
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: ClaudeManagedAgentsForThisAccountsSessions
+            Effect: Allow
+            Principal: { Service: bedrock.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { aws:SourceAccount: !Ref AWS::AccountId }
+              ArnLike:
+                aws:SourceArn: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:project/*/anthropic-session/*"
+      Policies:
+        - PolicyName: SessionPerms
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: CallTheModel
+                Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*.anthropic.*"
+                  - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.*"
+              # Scoped to the runtime's name. AgentCore adds a random suffix when it creates the
+              # runtime, after this stack exists, so the exact ARN isn't known yet.
+              - Sid: StartAndStopTheToolRunner
+                Effect: Allow
+                Action: [bedrock-agentcore:InvokeAgentRuntime, bedrock-agentcore:StopRuntimeSession]
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:runtime/${RuntimeName}-*"
+                  - !Sub "arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:runtime/${RuntimeName}-*/runtime-endpoint/*"
+
+  # The role the tool runner container runs as. Every command the model runs can use it.
+  RuntimeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "CmaToolRunnerRuntimeRole${NameSuffix}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: bedrock-agentcore.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { aws:SourceAccount: !Ref AWS::AccountId }
+              ArnLike:
+                aws:SourceArn: !Sub "arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:runtime/${RuntimeName}-*"
+      Policies:
+        - PolicyName: RuntimeBase
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: PullTheImage
+                Effect: Allow
+                Action: [ecr:BatchGetImage, ecr:GetDownloadUrlForLayer]
+                Resource: !Sub "arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/${RepositoryName}"
+              - Sid: SignInToEcr
+                Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: "*"
+              - Sid: WriteTheRuntimesLog
+                Effect: Allow
+                Action: [logs:CreateLogGroup, logs:DescribeLogStreams, logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/bedrock-agentcore/runtimes/${RuntimeName}-*"
+              - Sid: FindTheLogGroup
+                Effect: Allow
+                Action: logs:DescribeLogGroups
+                Resource: "*"
+              - Sid: RuntimeWorkloadIdentity
+                Effect: Allow
+                Action: [bedrock-agentcore:GetWorkloadAccessToken, bedrock-agentcore:GetWorkloadAccessTokenForJWT]
+                Resource: !Sub "arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:workload-identity-directory/default*"
+              # The tool runner's connection to the service. Its only agent API permission: the
+              # role has no other Anthropic agent allow, so it can't create agents or sessions or
+              # read their events. Both names: the action was renamed during the preview.
+              - Sid: ConnectTheToolRunner
+                Effect: Allow
+                Action:
+                  - bedrock:CreateAnthropicSessionConnection
+                  - bedrock:AnthropicAgentsConnectSession
+                Resource: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:project/*/anthropic-session/*"
+        # Keeps a prompt-injected command from using other runtimes or PassRole.
+        - PolicyName: RuntimeGuardrail
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: NeverAnotherRuntimeOrPassRole
+                Effect: Deny
+                Action:
+                  - bedrock-agentcore:InvokeAgentRuntime*
+                  - bedrock-agentcore:StopRuntimeSession
+                  - iam:PassRole
+                Resource: "*"
+
+  # Builds the image and the runtime. The IAM writes in the guide's ACCOUNT_ADMIN policy are left
+  # out: this stack already creates the roles, so this role never needs to.
+  AccountAdminRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "CmaAccountAdmin${NameSuffix}"
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !If [TrustAccount, !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:root", !Ref TrustedPrincipalArn]
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: QuickstartSetup
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ReadTheQuickstartRoles
+                Effect: Allow
+                Action: iam:GetRole
+                Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/CmaToolRunnerRuntimeRole${NameSuffix}"
+              - Sid: GiveAgentCoreTheRuntimeRole
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt RuntimeRole.Arn
+                Condition:
+                  StringEquals: { iam:PassedToService: bedrock-agentcore.amazonaws.com }
+              # The first runtime in an account makes AgentCore create this AWS-defined
+              # service-linked role. Only that one role, never a custom role or policy.
+              - Sid: AgentCoreRuntimeIdentityServiceLinkedRole
+                Effect: Allow
+                Action: iam:CreateServiceLinkedRole
+                Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/aws-service-role/runtime-identity.bedrock-agentcore.amazonaws.com/AWSServiceRoleForBedrockAgentCoreRuntimeIdentity"
+                Condition:
+                  StringEquals: { iam:AWSServiceName: runtime-identity.bedrock-agentcore.amazonaws.com }
+              - Sid: TheToolRunnerImage
+                Effect: Allow
+                Action:
+                  - ecr:CreateRepository
+                  - ecr:DescribeRepositories
+                  - ecr:DescribeImages
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:InitiateLayerUpload
+                  - ecr:UploadLayerPart
+                  - ecr:CompleteLayerUpload
+                  - ecr:PutImage
+                  - ecr:BatchGetImage
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:ListImages
+                  - ecr:BatchDeleteImage
+                  - ecr:DeleteRepository
+                  - ecr:TagResource
+                  - ecr:ListTagsForResource
+                Resource: !Sub "arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/${RepositoryName}"
+              - Sid: SignInToEcr
+                Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: "*"
+              - Sid: TheRuntime
+                Effect: Allow
+                Action:
+                  - bedrock-agentcore:*AgentRuntime
+                  - bedrock-agentcore:*AgentRuntimes
+                  - bedrock-agentcore:*AgentRuntimeEndpoint
+                  - bedrock-agentcore:*AgentRuntimeEndpoints
+                  - bedrock-agentcore:*AgentRuntimeVersions
+                  - bedrock-agentcore:*WorkloadIdentity
+                  - bedrock-agentcore:TagResource
+                  - bedrock-agentcore:ListTagsForResource
+                Resource: !Sub "arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:*"
+              - Sid: ReadTheToolRunnersLogs
+                Effect: Allow
+                Action: [logs:DescribeLogStreams, logs:GetLogEvents, logs:FilterLogEvents, logs:DeleteLogGroup]
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/bedrock-agentcore/runtimes/*"
+              - Sid: FindTheLogGroups
+                Effect: Allow
+                Action: logs:DescribeLogGroups
+                Resource: "*"
+        # Enables each Anthropic model once. Remove when every model your agents use answers.
+        - PolicyName: BedrockAccountSetup
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: InvokeEachModelOnceToCheckAndEnableIt
+                Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*.anthropic.*"
+                  - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.*"
+              - Sid: AnthropicFirstTimeUseForm
+                Effect: Allow
+                Action: [bedrock:PutUseCaseForModelAccess, bedrock:GetUseCaseForModelAccess]
+                Resource: "*"
+              - Sid: SubscribeToTheModelOnFirstUse
+                Effect: Allow
+                Action: [aws-marketplace:Subscribe, aws-marketplace:ViewSubscriptions]
+                Resource: "*"
+                Condition:
+                  StringEquals: { aws:CalledViaLast: bedrock.amazonaws.com }
+
+  # Calls the agent API: creates the agent, runs sessions. No IAM, ECR, or AgentCore rights.
+  AppCallerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "CmaAppCaller${NameSuffix}"
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !If [TrustAccount, !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:root", !Ref TrustedPrincipalArn]
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: CallerFull
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              # Agents, sessions, events and memory, under both the current and the older action
+              # names. Agent create is also checked on the agent's model, and session create on
+              # the runtime the session uses.
+              - Sid: ClaudeManagedAgents
+                Effect: Allow
+                Action: bedrock:*Anthropic*
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:project/*"
+                  - !Sub "arn:${AWS::Partition}:bedrock-agentcore:${AWS::Region}:${AWS::AccountId}:runtime/*"
+                  - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*.anthropic.*"
+                  - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.*"
+              # Only a tool runner connects to a session. A caller that could would receive a
+              # session's tool calls in place of its tool runner.
+              - Sid: NotAToolRunner
+                Effect: Deny
+                Action:
+                  - bedrock:CreateAnthropicSessionConnection
+                  - bedrock:AnthropicAgentsConnectSession
+                Resource: "*"
+              - Sid: PassTheSessionRole
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt SessionRole.Arn
+                Condition:
+                  StringEquals: { iam:PassedToService: bedrock.amazonaws.com }
+                  ArnLike:
+                    iam:AssociatedResourceArn: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:project/*"
+
+Outputs:
+  SessionRoleArn: { Value: !GetAtt SessionRole.Arn }
+  RuntimeRoleArn: { Value: !GetAtt RuntimeRole.Arn }
+  AccountAdminRoleArn: { Value: !GetAtt AccountAdminRole.Arn }
+  AppCallerRoleArn: { Value: !GetAtt AppCallerRole.Arn }
