@@ -1,6 +1,10 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-11
+
+- [Introducing Claude Managed Agents for Amazon Bedrock (preview)](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/) — *AWS Machine Learning Blog* (Fri, 11 Dec 2026 16:12:47 +0000)
+
 ## 2026-12-10
 
 - [Amazon Neptune announces NeptuneMemory, open source persistent memory for AI agents](https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/) — *AWS What's New* (Thu, 10 Dec 2026 17:07:00 GMT)
