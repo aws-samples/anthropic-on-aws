@@ -55,7 +55,6 @@ Each folder's README will list its samples and their status.
 ## Before you start
 
 - Authenticated to AWS account, with permission to create resources including **IAM roles**. 
-- The preview runs in US West (Oregon), `us-west-2`.
 - `uv` 
 - Docker, Finch or Podman, running. 
 - Node.js 18 or later. 
