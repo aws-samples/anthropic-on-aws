@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PullTheToolRunnerImage",
+      "Effect": "Allow",
+      "Action": ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"],
+      "Resource": "<IMAGE_REPOSITORY_ARN>"
+    },
+    {
+      "Sid": "SignInToEcr",
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    },
+    {
+      "Sid": "WriteTheRuntimesLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:<REGION>:<ACCOUNT_ID>:log-group:/aws/bedrock-agentcore/runtimes/<RUNTIME_NAME>-*"
+    },
+    {
+      "Sid": "ConnectTheToolRunner",
+      "Effect": "Allow",
+      "Action": "bedrock:CreateAnthropicSessionConnection",
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/*/anthropic-session/*"
+    }
+  ]
+}

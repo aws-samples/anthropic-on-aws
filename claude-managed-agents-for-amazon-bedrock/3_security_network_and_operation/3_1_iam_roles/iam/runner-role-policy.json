@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ConnectToASession",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateAnthropicSessionConnection",
+        "bedrock:AnthropicAgentsConnectSession"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-session/*"
+    }
+  ]
+}

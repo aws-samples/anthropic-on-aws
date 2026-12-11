@@ -1,0 +1,5 @@
+.venv/
+infra/node_modules/
+infra/cdk.out/
+# The CDK context cache holds your account ID.
+infra/cdk.context.json

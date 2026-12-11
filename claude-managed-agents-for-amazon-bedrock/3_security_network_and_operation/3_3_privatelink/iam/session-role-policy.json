@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CallClaude",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:inference-profile/*.anthropic.*",
+        "arn:aws:bedrock:*::foundation-model/anthropic.*",
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/*"
+      ]
+    },
+    {
+      "Sid": "StartAndStopThisRuntimeOnly",
+      "Effect": "Allow",
+      "Action": ["bedrock-agentcore:InvokeAgentRuntime", "bedrock-agentcore:StopRuntimeSession"],
+      "Resource": ["<RUNTIME_ARN>", "<RUNTIME_ARN>/runtime-endpoint/*"]
+    }
+  ]
+}

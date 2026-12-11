@@ -1,0 +1,2 @@
+# Bundled with the function at deploy time (infra/lib/features-stack.ts). boto3 comes with the Lambda runtime.
+anthropic>=2.18,<3

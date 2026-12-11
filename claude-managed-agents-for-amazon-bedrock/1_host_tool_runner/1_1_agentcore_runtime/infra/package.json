@@ -1,0 +1,7 @@
+{
+  "name": "cma-agentcore-runner-infra",
+  "private": true,
+  "scripts": { "build": "tsc --noEmit", "cdk": "cdk" },
+  "dependencies": { "aws-cdk-lib": "2.278.0", "constructs": "^10.4.2" },
+  "devDependencies": { "@types/node": "^22.10.0", "aws-cdk": "^2.1148.1", "ts-node": "^10.9.2", "typescript": "~5.7.0" }
+}

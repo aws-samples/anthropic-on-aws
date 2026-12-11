@@ -4,7 +4,7 @@ This one file is the whole setup: the admin part, your part, the chat, cleanup, 
 
 When it's done, you have an agent you can talk to in your terminal. Its tools (bash, file read and write) run in a container in **your** AWS account, on Amazon Bedrock AgentCore Runtime.
 
-Preview: endpoint `https://bedrock.us-west-2.amazonaws.com/anthropic/v1`, US West (Oregon) `us-west-2`. The API can change before general availability.
+Public preview: the service is available in 14 AWS Regions, each with its own endpoint, `https://bedrock.<region>.amazonaws.com/anthropic/v1` (see the [supported Regions and endpoints](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html#claude-managed-agents-bedrock-endpoints)). This quickstart defaults to US West (Oregon) `us-west-2`, where it was tested. The API can change before general availability.
 
 ## Who does what
 
@@ -26,7 +26,7 @@ What the stack creates:
 
 ## What you need
 
-- An AWS account, with the Region set to `us-west-2`.
+- An AWS account in a Region where the service is available. The quickstart defaults to `us-west-2`.
 - macOS or Linux (on Windows, use WSL 2), with AWS CLI 2.31.9 or later and Python 3.9 or later.
 - One container tool: **Docker Desktop, Podman, or Finch**. Any of them works; the image is copy-only, so it builds on Intel and Apple silicon alike. Step 3 tells you if yours isn't running, and offers to install Podman (free) if you have none.
 

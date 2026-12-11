@@ -1,0 +1,6 @@
+{
+  "items": [
+    {"sku": "WIDGET-7", "name": "Blue widget", "in_stock": 42, "warehouse": "Reno NV-3", "next_restock": "2026-12-19"},
+    {"sku": "GADGET-2", "name": "Steel gadget", "in_stock": 0, "warehouse": "Columbus OH-1", "next_restock": "2027-01-08"}
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "get_order_status",
+    "description": "Look up an order by its ID. Returns its status, total and delivery date.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "order_id": { "type": "string", "description": "Order ID, for example A-1042" } },
+      "required": ["order_id"]
+    }
+  },
+  {
+    "name": "refund_order",
+    "description": "Refund an amount in whole US dollars on an order.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": { "type": "string", "description": "Order ID, for example A-1042" },
+        "amount": { "type": "integer", "description": "Amount to refund, in whole US dollars" }
+      },
+      "required": ["order_id", "amount"]
+    }
+  }
+]
