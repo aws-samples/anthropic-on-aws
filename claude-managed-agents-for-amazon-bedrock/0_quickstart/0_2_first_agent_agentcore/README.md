@@ -1,6 +1,6 @@
 # 0.2 Quickstart: your first Claude Managed Agent on Amazon Bedrock
 
-Two folders, one goal: a working Claude Managed Agents (CMA) agent you can talk to in your terminal. Its tools (bash, file read and write) run in a container in **your** AWS account, on Amazon Bedrock AgentCore Runtime.
+Two folders, one goal: a working Claude Managed Agents for Amazon Bedrock agent you can talk to in your terminal. Its tools (bash, file read and write) run in a container in **your** AWS account, on Amazon Bedrock AgentCore Runtime.
 
 > **Public preview.** Endpoint `https://bedrock.us-west-2.amazonaws.com/anthropic/v1`, Region US West (Oregon) `us-west-2` only. The API can change before general availability.
 
@@ -16,7 +16,7 @@ You'll set up the IAM roles, build a small tool runner image, create an AgentCor
 
 ## How it works
 
-![Quickstart architecture: your terminal calls CMA on Bedrock, which starts a tool runner container on AgentCore Runtime in your account](architecture.png)
+![Quickstart architecture: your terminal calls Claude Managed Agents for Amazon Bedrock, which starts a tool runner container on AgentCore Runtime in your account](architecture.png)
 
 | # | What happens |
 |---|---|
@@ -24,8 +24,8 @@ You'll set up the IAM roles, build a small tool runner image, create an AgentCor
 | 2 | You build the tool runner image and push it to ECR, as `CmaAccountAdmin`. |
 | 3 | The AgentCore Runtime is created and pulls the image. |
 | 4 | Your terminal (`scripts/cma.py`, signed as `CmaAppCaller`) creates the agent and a session, and sends messages. |
-| 5 | CMA, acting as the session role, starts a tool runner container for the session. |
-| 6 | The tool runner dials **out** to the CMA tool runner relay. Nothing connects in. |
+| 5 | Claude Managed Agents for Amazon Bedrock, acting as the session role, starts a tool runner container for the session. |
+| 6 | The tool runner dials **out** to the Claude Managed Agents for Amazon Bedrock tool runner relay. Nothing connects in. |
 | 7 | When Claude calls a tool, the agent loop sends it through the relay. The container runs it (bash, files) and sends the result back. |
 
 ## Before you start
@@ -83,7 +83,7 @@ The IAM stack (`infra/cma-quickstart-iam.yaml`) creates four least-privilege rol
 | `ClaudeManagedAgentsPreviewInferenceServiceRole` | The service, per session | Call Anthropic models and start your runtime. No data access |
 | `CmaToolRunnerRuntimeRole` | AgentCore, for the tool container | Pull the image, write its log and connect the tool runner to sessions in this account. Denied other runtimes and `iam:PassRole` |
 
-Even admins go through these roles. The CMA API only accepts requests signed by a role: an IAM user or root gets `403`.
+Even admins go through these roles. The Claude Managed Agents for Amazon Bedrock API only accepts requests signed by a role: an IAM user or root gets `403`.
 
 ## What's inside each folder
 
