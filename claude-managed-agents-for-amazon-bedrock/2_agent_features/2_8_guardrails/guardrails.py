@@ -24,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import AGENT_PREFIX, aws_session, cma_client, outputs, session, session_role  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import Checks, ensure_agent, log, run_turn  # noqa: E402
+from cma_helpers import Checks, ensure_agent, log, run_turn  # noqa: E402
 
 guardrail_stack = outputs(os.environ["GUARDRAIL_STACK"])  # GuardrailId, GuardrailVersion
 stack = outputs()

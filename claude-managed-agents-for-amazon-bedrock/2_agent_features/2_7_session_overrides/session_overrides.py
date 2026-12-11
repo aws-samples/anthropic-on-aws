@@ -23,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import AGENT_PREFIX, MODEL, TOOLSET, cma_client, outputs, session, session_role  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import Checks, delete_session, ensure_agent, log, run_turn  # noqa: E402
+from cma_helpers import Checks, delete_session, ensure_agent, log, run_turn  # noqa: E402
 
 OVERRIDE_MODEL = "us.anthropic.claude-opus-5-5"
 SYSTEM = "You are a concise assistant with a Linux workspace. Answer in English, in one sentence. Use your tools when asked."

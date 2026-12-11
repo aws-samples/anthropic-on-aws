@@ -1,7 +1,7 @@
 """Section 2's own helper: settings, the stacks' outputs, the caller role, and a session that cleans
 up after itself.
 
-The Anthropic SDK client and the turn loop come from common/cma_sdk.py. This file adds only what
+The Anthropic SDK client and the turn loop come from common/cma_helpers.py. This file adds only what
 every sample in section 2 needs on top of it.
 """
 import contextlib
@@ -13,7 +13,7 @@ from botocore.exceptions import ClientError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "common"))
-from cma_sdk import bedrock_client, delete_session, log, stack_outputs  # noqa: E402
+from cma_helpers import bedrock_client, delete_session, log, stack_outputs  # noqa: E402
 
 # Settings from sample.env, unless the environment already sets them.
 with open(os.path.join(HERE, "sample.env")) as f:

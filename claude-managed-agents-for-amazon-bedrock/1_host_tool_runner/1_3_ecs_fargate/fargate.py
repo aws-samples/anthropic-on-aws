@@ -22,7 +22,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import runner  # noqa: E402  (section 1's helper, ../runner.py; also puts common/ on the path)
-from cma_sdk import ensure_agent, log, run_turn, text_of  # noqa: E402
+from cma_helpers import ensure_agent, log, run_turn, text_of  # noqa: E402
 
 runner.load_settings(HERE)
 AGENT_PREFIX = "cma-self-hosted-fargate"

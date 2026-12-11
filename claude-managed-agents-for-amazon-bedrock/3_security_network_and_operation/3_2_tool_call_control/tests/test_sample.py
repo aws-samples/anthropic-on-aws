@@ -18,7 +18,7 @@ SAMPLE = os.path.join(HERE, "..")
 sys.path[:0] = [SAMPLE, os.path.join(SAMPLE, "function")]
 import index  # noqa: E402
 import tool_call_control as sample  # noqa: E402
-from cma_sdk import Checks  # noqa: E402
+from cma_helpers import Checks  # noqa: E402
 
 DENIED = ("Tool Execution Denied: Tool call not allowed due to policy enforcement "
           "[No policy applies to the request (denied by default).]")

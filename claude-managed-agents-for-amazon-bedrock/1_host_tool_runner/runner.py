@@ -1,6 +1,6 @@
 """Section 1's own helper: a CMA session whose tool runner runs on a host you own.
 
-The Anthropic SDK client and the turn loop come from common/cma_sdk.py. This file adds what every sample in
+The Anthropic SDK client and the turn loop come from common/cma_helpers.py. This file adds what every sample in
 the section shares: settings from the sample's sample.env, its stack's outputs, the caller role,
 and the session on the sample's host. A session's environment says where its tool runner runs:
 
@@ -24,7 +24,7 @@ from botocore.exceptions import ClientError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "common"))
-from cma_sdk import attachment, bedrock_client, delete_session, log, stack_outputs  # noqa: E402
+from cma_helpers import attachment, bedrock_client, delete_session, log, stack_outputs  # noqa: E402
 
 # The session's working directory. The tool runner's file tools work here, and the model is told so.
 WORKDIR = "/mnt/workspace"

@@ -24,7 +24,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import AGENT_PREFIX, MODEL, aws_session, cma_client, outputs, session_role  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import Checks, ensure_agent, log  # noqa: E402
+from cma_helpers import Checks, ensure_agent, log  # noqa: E402
 
 WAIT = 200  # seconds for two runs: the first can start up to a minute after the schedule goes on
 

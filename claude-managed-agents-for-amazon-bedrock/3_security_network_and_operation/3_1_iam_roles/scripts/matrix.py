@@ -22,7 +22,7 @@ from botocore.exceptions import ClientError
 
 SAMPLE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(SAMPLE_DIR, "..", "..", "common"))
-from cma_sdk import attachment, bedrock_client  # noqa: E402  the shared Anthropic SDK helper
+from cma_helpers import attachment, bedrock_client  # noqa: E402  the shared Anthropic SDK helper
 
 STATE = os.path.join(SAMPLE_DIR, ".state.json")
 T0 = time.time()

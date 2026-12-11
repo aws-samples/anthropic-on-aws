@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from features import AGENT_PREFIX, MODEL, TOOLSET, aws_session, cma_client, outputs, session, session_role  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import ensure_agent, log, run_turn  # noqa: E402
+from cma_helpers import ensure_agent, log, run_turn  # noqa: E402
 from spans import session_spans  # noqa: E402
 
 EVALUATORS = ["Builtin.Helpfulness", "Builtin.GoalSuccessRate", "Builtin.ToolSelectionAccuracy",

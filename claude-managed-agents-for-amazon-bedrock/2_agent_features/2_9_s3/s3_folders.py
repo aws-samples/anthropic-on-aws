@@ -31,7 +31,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import (AGENT_PREFIX, MODEL, REGION, TOOLSET, aws_session, cma_client, outputs, session,  # noqa: E402
                       session_role, tool_results)  # (also puts common/ on the path)
-from cma_sdk import Checks, ensure_agent, log, run_turn, text_of  # noqa: E402
+from cma_helpers import Checks, ensure_agent, log, run_turn, text_of  # noqa: E402
 
 SYNC_TIMEOUT = 900  # seconds to wait for a change in the bucket to reach the S3 Files mount
 TICKET = ("Ticket 8812: Customers in the EU cannot complete card payments since 10:05 UTC. "

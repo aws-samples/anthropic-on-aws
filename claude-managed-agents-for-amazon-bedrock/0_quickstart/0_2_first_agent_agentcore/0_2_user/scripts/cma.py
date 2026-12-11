@@ -8,7 +8,7 @@ Runs as the app caller role (APP_PROFILE in quickstart.env). Subcommands:
     cleanup              deletes this quickstart's sessions and archives its agent
 
 Every call goes through `anthropic.AnthropicBedrock`, which signs it with SigV4. The turn loop is
-common/cma_sdk.py, shared with the other samples.
+common/cma_helpers.py, shared with the other samples.
 """
 import argparse
 import json
@@ -19,7 +19,7 @@ import anthropic
 
 QS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(QS_DIR, "..", "..", "..", "common"))
-from cma_sdk import delete_session, run_turn  # noqa: E402
+from cma_helpers import delete_session, run_turn  # noqa: E402
 
 STATE = os.path.join(QS_DIR, ".state.json")
 

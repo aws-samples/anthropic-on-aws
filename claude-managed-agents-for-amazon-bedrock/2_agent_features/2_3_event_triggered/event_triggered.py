@@ -25,7 +25,7 @@ import anthropic
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import AGENT_PREFIX, MODEL, aws_session, cma_client, outputs, session_role  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import Checks, ensure_agent, log  # noqa: E402
+from cma_helpers import Checks, ensure_agent, log  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TICKET = "ticket-1042"
