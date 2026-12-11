@@ -1,15 +1,15 @@
 # 0.1 Your first agent
 
-Create a Claude Managed Agents (CMA) agent on Amazon Bedrock and chat with it from your laptop. The agent's tools run in a container on your laptop, so the only thing you deploy is the session IAM role, caller IAM role, and tool runner IAM role. 
+Create an agent with Claude Managed Agents for Amazon Bedrock and chat with it from your laptop. The agent's tools run in a container on your laptop, so the only thing you deploy is the session IAM role, caller IAM role, and tool runner IAM role. 
 
 ## Focus of this folder: 
 
 | Code | What you learn | 
 |---|---|
-| [infrastructure](infra/) | The three IAM roles a CMA session needs (see [IAM](#iam)) | 
-| [local_runner](local_runner.py) | Shared by every sample here: signs CMA calls as the caller role, and runs the session's tool runner in a local container | 
+| [infrastructure](infra/) | The three IAM roles a Claude Managed Agents for Amazon Bedrock session needs (see [IAM](#iam)) | 
+| [local_runner](local_runner.py) | Shared by every sample here: signs Claude Managed Agents for Amazon Bedrock calls as the caller role, and runs the session's tool runner in a local container | 
 | [1.1 Hello agent](1_1_hello_agent/) | The core objects: agent, session, events and the tool runner | 
-| [1.2 Native tools](1_2_native_tools/) | CMA's built-in tools, which run in the **tool runner**, and how to turn them on and off | 
+| [1.2 Native tools](1_2_native_tools/) | Claude Managed Agents for Amazon Bedrock's built-in tools, which run in the **tool runner**, and how to turn them on and off | 
 | [1.3 Custom tools](1_3_custom_tools/) | A tool that runs in **your own code**: Claude pauses, your script answers, Claude continues | 
 | [1.4 Approvals](1_4_approvals/) | A person allows or denies each bash call before it runs | 
 | [1.5 Skills](1_5_skills/) | A folder of instructions and scripts that Claude finds and follows on its own | 
@@ -18,13 +18,13 @@ To run the samples, do [Get Started](#get-started).
 
 ## How it works 
 
-![Architecture: your terminal creates an agent, CMA sends the tool call to the container, the container runs it locally and returns the result, and Claude replies](../../images/architecture_local.png)
+![Architecture: your terminal creates an agent, Claude Managed Agents for Amazon Bedrock sends the tool call to the container, the container runs it locally and returns the result, and Claude replies](../../images/architecture_local.png)
 
-CMA runs the agent loop in its sandbox: it holds the conversation and calls Claude. It doesn't run the tools. Each session has a **tool runner**, a small program that connects to CMA and runs internal and external tools. Here it runs in a container on your laptop. [Section 1](../../1_host_tool_runner/) runs it in AWS.
+Claude Managed Agents for Amazon Bedrock runs the agent loop in its sandbox: it holds the conversation and calls Claude. It doesn't run the tools. Each session has a **tool runner**, a small program that connects to Claude Managed Agents for Amazon Bedrock and runs internal and external tools. Here it runs in a container on your laptop. [Section 1](../../1_host_tool_runner/) runs it in AWS.
 
-### How the code calls CMA
+### How the code calls Claude Managed Agents for Amazon Bedrock
 
-Every call uses the [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python). `anthropic.AnthropicBedrock` sends `client.beta.agents` and `client.beta.sessions` calls to `https://bedrock.<region>.amazonaws.com/anthropic` and signs them with SigV4. Give it role credentials; CMA doesn't accept IAM user credentials. The one Bedrock-only route, `POST /sessions/{id}/bedrock/attachment`, has no SDK method, so [`attachment()`](../../common/cma_sdk.py#L66) calls it with the client's `post()`. The SDK returns events as typed objects, so a handler reads `event.input`, not `event["input"]`.
+Every call uses the [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python). `anthropic.AnthropicBedrock` sends `client.beta.agents` and `client.beta.sessions` calls to `https://bedrock.<region>.amazonaws.com/anthropic` and signs them with SigV4. Give it role credentials; Claude Managed Agents for Amazon Bedrock doesn't accept IAM user credentials. The one Bedrock-only route, `POST /sessions/{id}/bedrock/attachment`, has no SDK method, so [`attachment()`](../../common/cma_sdk.py#L66) calls it with the client's `post()`. The SDK returns events as typed objects, so a handler reads `event.input`, not `event["input"]`.
 
 ## 1.1 Hello agent -- Learn about the `session`
 
@@ -43,9 +43,9 @@ Every call uses the [Anthropic Python SDK](https://github.com/anthropics/anthrop
 
 Within a session, all the conversation history are kept in agent state. 
 
-1. **Create the session** ([L116](local_runner.py#L116)). The environment `<project ARN>/anthropic-self-hosted` tells CMA to run the agent loop and call Claude, but to send tool calls to a tool runner that you start.
+1. **Create the session** ([L116](local_runner.py#L116)). The environment `<project ARN>/anthropic-self-hosted` tells Claude Managed Agents for Amazon Bedrock to run the agent loop and call Claude, but to send tool calls to a tool runner that you start.
 2. **Get the activation** ([L120](local_runner.py#L120), [`attachment()`](../../common/cma_sdk.py#L66)). `POST /sessions/{id}/bedrock/attachment` returns the JSON the tool runner needs to join this session, including a one-time `attachment_token`.
-3. **Start the tool runner** ([`start_runner`](local_runner.py#L58)). It assumes the tool runner role, narrowed to this one session ([L71](local_runner.py#L71)), and runs `cma-tool-runner self-hosted` in a container with `workspace/<session id>/` mounted as `/mnt/workspace` ([L81](local_runner.py#L81)). It writes the activation to the container's stdin ([L90](local_runner.py#L90)) and waits until the log says `connected to the relay` ([L100](local_runner.py#L100)). The tool runner dials **out** to CMA, so nothing connects in to your laptop.
+3. **Start the tool runner** ([`start_runner`](local_runner.py#L58)). It assumes the tool runner role, narrowed to this one session ([L71](local_runner.py#L71)), and runs `cma-tool-runner self-hosted` in a container with `workspace/<session id>/` mounted as `/mnt/workspace` ([L81](local_runner.py#L81)). It writes the activation to the container's stdin ([L90](local_runner.py#L90)) and waits until the log says `connected to the relay` ([L100](local_runner.py#L100)). The tool runner dials **out** to Claude Managed Agents for Amazon Bedrock, so nothing connects in to your laptop.
 4. **Hand the session to `hello.py`**, which runs its turns.
 5. **Clean up** ([L123](local_runner.py#L123), [`delete_session()`](../../common/cma_sdk.py#L79)), even on an error or Ctrl-C. A running session can't be deleted, so it sends `user.interrupt` and tries again. Then it removes the container.
 
@@ -54,7 +54,7 @@ Within a session, all the conversation history are kept in agent state.
 
 ## 1.2 Native tools 
 
-`{"type": "agent_toolset_20260401"}` gives the agent CMA's built-in tools. Claude decides which one to call, and the tool runner runs it in `/mnt/workspace`.
+`{"type": "agent_toolset_20260401"}` gives the agent Claude Managed Agents for Amazon Bedrock's built-in tools. Claude decides which one to call, and the tool runner runs it in `/mnt/workspace`.
 
 | Tool | What it does | Where it works |
 |---|---|---|
@@ -89,7 +89,7 @@ A custom tool is defined as:
 - a JSON schema (e.g. [`ORDER_TOOL`, L19](1_3_custom_tools/custom_tools.py#L19), and  
 - a python function in your script ([`get_order_status`, L30](1_3_custom_tools/custom_tools.py#L30), passed to `run_turn` as `on_custom_tool` at [L46](1_3_custom_tools/custom_tools.py#L46)). 
 
-When Claude picks the tool, the session pauses, **your script** runs the function, and CMA continues with the result. So it can call your own systems with your own credentials, and CMA never sees them. There is nothing to build or deploy.
+When Claude picks the tool, the session pauses, **your script** runs the function, and Claude Managed Agents for Amazon Bedrock continues with the result. So it can call your own systems with your own credentials, and Claude Managed Agents for Amazon Bedrock never sees them. There is nothing to build or deploy.
 
 
 ## 1.4 Approvals

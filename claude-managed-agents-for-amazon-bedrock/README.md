@@ -1,20 +1,20 @@
-# Welcome to CMA on Bedrock
+# Welcome to Claude Managed Agents for Amazon Bedrock
 
-This repository collects learning resources for **Claude Managed Agents (CMA) on Amazon Bedrock**. We intend to show how to set up tool runners to use CMA, as well as CMA agent features, and security and operational considerations. 
+This repository collects learning resources for **Claude Managed Agents for Amazon Bedrock**. We intend to show how to set up tool runners, how to use the agent features, and what to consider for security and operations. 
 
-## What is Claude Managed Agent 
-Claude Managed Agents (CMA) helps you build applications that run stateful agents with
+## What is Claude Managed Agents for Amazon Bedrock?
+Claude Managed Agents for Amazon Bedrock helps you build applications that run stateful agents with
 Claude models. You define an agent, create a session, and send the session messages. The service
 runs the agent loop and calls the model. The agent's tools, such as bash and the file tools, run in an
 environment that you control.
 
-![Architecture: your terminal creates an agent and a session in CMA on Bedrock, CMA starts a tool runner container on AgentCore Runtime in your account, and the container runs bash](images/architecture_generic.png)
+![Architecture: your terminal creates an agent and a session in Claude Managed Agents for Amazon Bedrock, which starts a tool runner container on AgentCore Runtime in your account, and the container runs bash](images/architecture_generic.png)
 
-## Why use CMA? 
+## Why use Claude Managed Agents for Amazon Bedrock? 
 
-CMA optimizes Claude model usage and implements agent token economics best practices for you. With the way CMA manages prompt caching, uses thinking blocks, we've seen it use far fewer tokens and agent loops to achieve the goal compared to complex custom built agents. 
+Claude Managed Agents for Amazon Bedrock optimizes Claude model usage and implements agent token economics best practices for you. With the way Claude Managed Agents for Amazon Bedrock manages prompt caching, uses thinking blocks, we've seen it use far fewer tokens and agent loops to achieve the goal compared to complex custom built agents. 
 
-### Key benefits from CMA
+### Key benefits from Claude Managed Agents for Amazon Bedrock
 
 - **Faster answers (less agent loops).** 
 - **Lower token cost.** 
@@ -55,7 +55,6 @@ Each folder's README will list its samples and their status.
 ## Before you start
 
 - Authenticated to AWS account, with permission to create resources including **IAM roles**. 
-- The preview runs in US West (Oregon), `us-west-2`.
 - `uv` 
 - Docker, Finch or Podman, running. 
 - Node.js 18 or later. 
