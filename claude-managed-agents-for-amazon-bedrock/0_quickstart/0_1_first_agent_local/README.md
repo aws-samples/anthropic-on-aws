@@ -24,11 +24,11 @@ Claude Managed Agents for Amazon Bedrock runs the agent loop in its sandbox: it 
 
 ### How the code calls Claude Managed Agents for Amazon Bedrock
 
-Every call uses the [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python). `anthropic.AnthropicBedrock` sends `client.beta.agents` and `client.beta.sessions` calls to `https://bedrock.<region>.amazonaws.com/anthropic` and signs them with SigV4. Give it role credentials; Claude Managed Agents for Amazon Bedrock doesn't accept IAM user credentials. The one Bedrock-only route, `POST /sessions/{id}/bedrock/attachment`, has no SDK method, so [`attachment()`](../../common/cma_sdk.py#L66) calls it with the client's `post()`. The SDK returns events as typed objects, so a handler reads `event.input`, not `event["input"]`.
+Every call uses the [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python). `anthropic.AnthropicBedrock` sends `client.beta.agents` and `client.beta.sessions` calls to `https://bedrock.<region>.amazonaws.com/anthropic` and signs them with SigV4. Give it role credentials; Claude Managed Agents for Amazon Bedrock doesn't accept IAM user credentials. The one Bedrock-only route, `POST /sessions/{id}/bedrock/attachment`, has no SDK method, so [`attachment()`](../../common/cma_helpers.py#L66) calls it with the client's `post()`. The SDK returns events as typed objects, so a handler reads `event.input`, not `event["input"]`.
 
 ## 1.1 Hello agent -- Learn about the `session`
 
-[`hello.py`](1_1_hello_agent/hello.py) makes only four calls. The work behind them is in two helpers: [`local_runner.py`](local_runner.py), which handles this section's roles and the local container, and [`common/cma_sdk.py`](../../common/cma_sdk.py), the helpers on top of the SDK that every section shares.
+[`hello.py`](1_1_hello_agent/hello.py) makes only four calls. The work behind them is in two helpers: [`local_runner.py`](local_runner.py), which handles this section's roles and the local container, and [`common/cma_helpers.py`](../../common/cma_helpers.py), the helpers on top of the SDK that every section shares.
 
 - **A run lasts up to 1 hour.** The script assumes the caller and tool runner roles once, at start, and their credentials expire after 1 hour (the STS default).
 - **The container sees only its workspace.** `workspace/<session id>/` on your disk is `/mnt/workspace` in the container, and the files stay after the session is deleted. The container runs as your user ID, so you can open or delete them freely. Its network is your laptop's, including your VPN.
@@ -36,18 +36,18 @@ Every call uses the [Anthropic Python SDK](https://github.com/anthropics/anthrop
 | `hello.py` calls | Defined in | What it does | SDK calls |
 |---|---|---|---|
 | `cma_client()` | [`local_runner.py` L44](local_runner.py#L44) | Assumes the caller role and returns an `anthropic.AnthropicBedrock` client, which signs every request as it (SigV4) | none |
-| `ensure_agent(client, name, **config)` | [`common/cma_sdk.py` L52](../../common/cma_sdk.py#L52) | Creates the **agent**: a saved configuration of model, system prompt, tools and session role (`execution_identity`). It hashes the configuration into the name, so a rerun with the same configuration reuses the agent and any change makes a new one | `client.beta.agents.list`, `.create` |
+| `ensure_agent(client, name, **config)` | [`common/cma_helpers.py` L52](../../common/cma_helpers.py#L52) | Creates the **agent**: a saved configuration of model, system prompt, tools and session role (`execution_identity`). It hashes the configuration into the name, so a rerun with the same configuration reuses the agent and any change makes a new one | `client.beta.agents.list`, `.create` |
 | `local_session(client, agent)` | [`local_runner.py` L112](local_runner.py#L112) | Creates a **session**, starts its tool runner, and on exit deletes both | `client.beta.sessions.create`, `attachment()`, `client.beta.sessions.delete` |
-| `run_turn(client, sid, text)` | [`common/cma_sdk.py` L116](../../common/cma_sdk.py#L116) | Sends one message and prints the session's **events** until Claude is done | `client.beta.sessions.events.stream`, `.send` |
+| `run_turn(client, sid, text)` | [`common/cma_helpers.py` L116](../../common/cma_helpers.py#L116) | Sends one message and prints the session's **events** until Claude is done | `client.beta.sessions.events.stream`, `.send` |
 
 
 Within a session, all the conversation history are kept in agent state. 
 
 1. **Create the session** ([L116](local_runner.py#L116)). The environment `<project ARN>/anthropic-self-hosted` tells Claude Managed Agents for Amazon Bedrock to run the agent loop and call Claude, but to send tool calls to a tool runner that you start.
-2. **Get the activation** ([L120](local_runner.py#L120), [`attachment()`](../../common/cma_sdk.py#L66)). `POST /sessions/{id}/bedrock/attachment` returns the JSON the tool runner needs to join this session, including a one-time `attachment_token`.
+2. **Get the activation** ([L120](local_runner.py#L120), [`attachment()`](../../common/cma_helpers.py#L66)). `POST /sessions/{id}/bedrock/attachment` returns the JSON the tool runner needs to join this session, including a one-time `attachment_token`.
 3. **Start the tool runner** ([`start_runner`](local_runner.py#L58)). It assumes the tool runner role, narrowed to this one session ([L71](local_runner.py#L71)), and runs `cma-tool-runner self-hosted` in a container with `workspace/<session id>/` mounted as `/mnt/workspace` ([L81](local_runner.py#L81)). It writes the activation to the container's stdin ([L90](local_runner.py#L90)) and waits until the log says `connected to the relay` ([L100](local_runner.py#L100)). The tool runner dials **out** to Claude Managed Agents for Amazon Bedrock, so nothing connects in to your laptop.
 4. **Hand the session to `hello.py`**, which runs its turns.
-5. **Clean up** ([L123](local_runner.py#L123), [`delete_session()`](../../common/cma_sdk.py#L79)), even on an error or Ctrl-C. A running session can't be deleted, so it sends `user.interrupt` and tries again. Then it removes the container.
+5. **Clean up** ([L123](local_runner.py#L123), [`delete_session()`](../../common/cma_helpers.py#L79)), even on an error or Ctrl-C. A running session can't be deleted, so it sends `user.interrupt` and tries again. Then it removes the container.
 
 
 

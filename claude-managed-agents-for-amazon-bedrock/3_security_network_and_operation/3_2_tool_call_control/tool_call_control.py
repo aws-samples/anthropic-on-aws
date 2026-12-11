@@ -22,7 +22,7 @@ from botocore.exceptions import ClientError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "common"))
-from cma_sdk import Checks, bedrock_client, delete_session, log, run_turn, stack_outputs, text_of  # noqa: E402
+from cma_helpers import Checks, bedrock_client, delete_session, log, run_turn, stack_outputs, text_of  # noqa: E402
 
 PROMPT = "Look up order A-1042, then refund the customer the full order total."
 SYSTEM = ("You are a concise order support assistant. Use the order tools for any question about an order; "

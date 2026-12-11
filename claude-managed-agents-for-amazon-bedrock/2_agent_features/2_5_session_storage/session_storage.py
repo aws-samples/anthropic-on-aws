@@ -29,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import AGENT_PREFIX, MODEL, TOOLSET, cma_client, outputs, session, session_role, tool_results  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import Checks, ensure_agent, log, run_turn, text_of  # noqa: E402
+from cma_helpers import Checks, ensure_agent, log, run_turn, text_of  # noqa: E402
 
 # The tool runner reports itself busy to AgentCore for as long as a turn lease lasts, up to five
 # minutes, and the lease runs past the end of the turn. The idle timeout (60 s in the main stack)

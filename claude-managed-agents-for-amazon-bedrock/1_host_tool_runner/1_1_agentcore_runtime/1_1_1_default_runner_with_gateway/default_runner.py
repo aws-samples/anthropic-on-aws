@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLE_DIR = os.path.dirname(HERE)  # 1_1_agentcore_runtime/, with sample.env
 sys.path.insert(0, os.path.dirname(SAMPLE_DIR))  # 1_host_tool_runner/, with runner.py
 import runner  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import ensure_agent, log, run_turn, text_of  # noqa: E402
+from cma_helpers import ensure_agent, log, run_turn, text_of  # noqa: E402
 
 runner.load_settings(SAMPLE_DIR)
 

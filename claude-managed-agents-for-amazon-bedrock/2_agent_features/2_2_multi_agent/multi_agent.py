@@ -26,7 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import AGENT_PREFIX, MODEL, TOOLSET, cma_client, outputs, session, session_role  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import Checks, ensure_agent, log, run_turn, text_of  # noqa: E402
+from cma_helpers import Checks, ensure_agent, log, run_turn, text_of  # noqa: E402
 
 PROMPT = ("Write this week's support update for customer Acme: the number of tickets closed, "
           "the average resolution time in hours, and how many tickets took longer than 24 hours.")

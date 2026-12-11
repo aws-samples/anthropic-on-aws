@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from local_runner import MODEL, SESSION_ROLE, cma_client, local_session  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import ensure_agent, run_turn  # noqa: E402
+from cma_helpers import ensure_agent, run_turn  # noqa: E402
 
 ORDER_TOOL = {
     "type": "custom",

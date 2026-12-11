@@ -1,6 +1,6 @@
 """This section's helper: a CMA session whose tool runner is a container on this laptop.
 
-The Anthropic SDK client and the turn loop come from common/cma_sdk.py. This file adds only what this
+The Anthropic SDK client and the turn loop come from common/cma_helpers.py. This file adds only what this
 section needs on top: settings from sample.env, the roles from infra/, and the local tool runner.
 """
 import contextlib
@@ -17,7 +17,7 @@ from botocore.exceptions import ClientError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "common"))
-from cma_sdk import attachment, bedrock_client, delete_session, log, stack_outputs  # noqa: E402
+from cma_helpers import attachment, bedrock_client, delete_session, log, stack_outputs  # noqa: E402
 
 # Settings from sample.env, unless the environment already sets them.
 with open(os.path.join(HERE, "sample.env")) as f:

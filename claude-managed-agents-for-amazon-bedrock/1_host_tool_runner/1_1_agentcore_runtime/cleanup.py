@@ -18,7 +18,7 @@ from botocore.exceptions import ClientError
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))  # 1_host_tool_runner/, with runner.py
 import runner  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import stack_outputs  # noqa: E402
+from cma_helpers import stack_outputs  # noqa: E402
 
 runner.load_settings(HERE)
 for name in (os.environ["DEFAULT_RUNNER_STACK"], os.environ["CUSTOM_IMAGE_STACK"]):

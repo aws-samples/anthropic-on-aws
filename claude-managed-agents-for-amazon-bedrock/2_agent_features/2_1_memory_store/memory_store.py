@@ -25,7 +25,7 @@ import anthropic
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import AGENT_PREFIX, MODEL, cma_client, outputs, session, session_role, tool_results  # noqa: E402  (also puts common/ on the path)
-from cma_sdk import Checks, ensure_agent, log, run_turn  # noqa: E402
+from cma_helpers import Checks, ensure_agent, log, run_turn  # noqa: E402
 
 CODE_WORD = "HERON-42"
 SYSTEM = ("You help the payments team's on-call engineers. Keep what they tell you that will matter "

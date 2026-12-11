@@ -42,7 +42,7 @@ The ticket log is new each run, so the coordinator and the writer can't produce 
 
 ## Good to know
 
-- **The turn is over when the coordinator's thread is.** The coordinator goes idle while a called agent works. The turn ends when `session.status_idle` arrives without a `session_thread_id`. `run_turn` in [common/cma_sdk.py](../../common/cma_sdk.py#L116) handles this.
+- **The turn is over when the coordinator's thread is.** The coordinator goes idle while a called agent works. The turn ends when `session.status_idle` arrives without a `session_thread_id`. `run_turn` in [common/cma_helpers.py](../../common/cma_helpers.py#L116) handles this.
 - **A coordinator can be idle with `requires_action` for a call that needs no answer.** This happens while a called agent runs a built-in tool. If every call in `stop_reason.event_ids` has `evaluated_permission` `allow`, keep reading. `run_turn` does that too.
 - **One tool runner for all threads.** Every thread runs on the session's container, so a file one agent writes can be read, or overwritten, by another. Every thread can also read every agent's skills folders, but each is told only of its own.
 - **Limits.** A coordinator can list up to 20 agents. An agent it lists can't have a `multiagent` list of its own. The list can include `{"type": "self"}`.
