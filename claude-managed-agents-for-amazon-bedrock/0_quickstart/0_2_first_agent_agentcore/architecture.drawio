@@ -1,0 +1,91 @@
+<mxfile host="drawio">
+  <diagram name="CMA on Bedrock quickstart" id="cma-quickstart">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Amazon Bedrock: CMA -->
+        <mxCell id="bedrock" value="&lt;b&gt;Amazon Bedrock&lt;/b&gt;: Claude Managed Agents (preview, us-west-2)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E6F6F3;strokeColor=#01A88D;verticalAlign=top;align=left;spacingLeft=56;spacingTop=8;fontSize=12;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="560" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrockIcon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="1">
+          <mxGeometry x="310" y="28" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" value="Agent loop&lt;br&gt;(agent, session, model)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#01A88D;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="360" y="80" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="relay" value="Tool runner relay" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#01A88D;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="640" y="80" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_loop_relay" value="&lt;b&gt;7&lt;/b&gt; tool calls" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeColor=#01A88D;fontSize=10;fontColor=#232F3E;" edge="1" parent="1" source="loop" target="relay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Your AWS account -->
+        <mxCell id="account" value="Your AWS account" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="200" width="700" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="cfn" value="&lt;b&gt;1&lt;/b&gt; IAM stack&lt;br&gt;cma-quickstart-iam&lt;br&gt;(creates the 4 roles)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" vertex="1" parent="1">
+          <mxGeometry x="250" y="250" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ecr" value="ECR repository&lt;br&gt;cma-tool-runner" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;" vertex="1" parent="1">
+          <mxGeometry x="250" y="420" width="48" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- AgentCore Runtime -->
+        <mxCell id="agentcore" value="&lt;b&gt;Amazon Bedrock AgentCore Runtime&lt;/b&gt;&lt;br&gt;one container per session" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E6F6F3;strokeColor=#01A88D;verticalAlign=top;align=left;spacingLeft=56;spacingTop=6;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="560" y="250" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="agentcoreIcon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="1">
+          <mxGeometry x="570" y="258" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="container" value="Tool runner container&lt;br&gt;cma-tool-runner (bash, files)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#01A88D;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="610" y="320" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Roles -->
+        <mxCell id="sessionRole" value="Session role&lt;br&gt;(models, start the runtime)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=none;dashed=0;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.role;" vertex="1" parent="1">
+          <mxGeometry x="330" y="250" width="60" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="runtimeRole" value="CmaToolRunnerRuntimeRole&lt;br&gt;(pull image, logs, ConnectSession)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.role;" vertex="1" parent="1">
+          <mxGeometry x="680" y="440" width="60" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- Caller -->
+        <mxCell id="caller" value="&lt;b&gt;Your terminal&lt;/b&gt;&lt;br&gt;scripts/cma.py&lt;br&gt;(signs as CmaAppCaller)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#232F3D;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.client;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="60" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Numbered flows (match the quickstart steps) -->
+        <mxCell id="e6" value="&lt;b&gt;4&lt;/b&gt; agent, session, messages" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#232F3E;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="caller" target="loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;2&lt;/b&gt; build + push image&lt;br&gt;(as CmaAccountAdmin)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#232F3E;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="caller" target="ecr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="-20" y="99" /><mxPoint x="-20" y="444" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;3&lt;/b&gt; runtime pulls the image" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#232F3E;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" edge="1" parent="1" source="ecr" target="agentcore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start" value="&lt;b&gt;5&lt;/b&gt; starts a container&lt;br&gt;per session" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#01A88D;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="loop" target="agentcore">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="445" y="190" /><mxPoint x="632" y="190" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_connect" value="&lt;b&gt;6&lt;/b&gt; outbound only:&lt;br&gt;runner dials the relay" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#01A88D;strokeWidth=2;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="container" target="relay">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="860" y="345" /><mxPoint x="860" y="105" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_session_role" value="acts as" style="html=1;endArrow=none;dashed=1;strokeColor=#DD344C;fontSize=10;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0;entryY=1;" edge="1" parent="1" source="sessionRole" target="loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_runtime_role" value="runs as" style="html=1;endArrow=none;dashed=1;strokeColor=#DD344C;fontSize=10;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="runtimeRole" target="container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

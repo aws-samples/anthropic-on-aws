@@ -1,0 +1,2 @@
+anthropic[bedrock]>=2.18,<3
+boto3
