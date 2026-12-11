@@ -2,7 +2,7 @@
 
 Two folders, one goal: a working Claude Managed Agents for Amazon Bedrock agent you can talk to in your terminal. Its tools (bash, file read and write) run in a container in **your** AWS account, on Amazon Bedrock AgentCore Runtime.
 
-> **Public preview.** Endpoint `https://bedrock.us-west-2.amazonaws.com/anthropic/v1`, Region US West (Oregon) `us-west-2` only. The API can change before general availability.
+> **Public preview.** The service is available in 14 AWS Regions, each with its own endpoint, `https://bedrock.<region>.amazonaws.com/anthropic/v1`: see the [supported Regions and endpoints](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html#claude-managed-agents-bedrock-endpoints). The quickstart defaults to US West (Oregon) `us-west-2`, where it was tested. The API can change before general availability.
 
 ## What this quickstart is about
 
@@ -30,7 +30,7 @@ You'll set up the IAM roles, build a small tool runner image, create an AgentCor
 
 ## Before you start
 
-- An AWS account, with the Region set to `us-west-2`.
+- An AWS account in a Region where the service is available. The quickstart defaults to `us-west-2`.
 - An AWS CLI profile: admin rights for `0_1_admin/`, or the right to assume the two caller roles for `0_2_user/`. Not the root user.
 - macOS or Linux (on Windows, use WSL 2), AWS CLI 2.31.9 or later, Python 3.9 or later.
 - A container tool: Docker Desktop, Podman or Finch. The image is copy-only, so it builds on Intel and Apple silicon alike.

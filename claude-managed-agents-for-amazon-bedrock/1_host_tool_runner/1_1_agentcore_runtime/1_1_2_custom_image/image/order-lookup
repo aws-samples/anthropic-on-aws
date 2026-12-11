@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# order-lookup ORDER_ID: print one order from the ACME orders file that ships in this image.
+set -euo pipefail
+DATA="${ACME_ORDERS:-/opt/acme/data/orders.json}"
+[ $# -eq 1 ] || { echo "usage: order-lookup ORDER_ID" >&2; exit 2; }
+jq -e --arg id "$1" '.orders[] | select(.id == $id)' "$DATA" || { echo "order $1 not found" >&2; exit 1; }

@@ -1,0 +1,84 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AgentsAndSessionsInTheDefaultProject",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:ListAnthropicAgents",
+        "bedrock:ListAnthropicSessions",
+        "bedrock:AnthropicAgentsCreateAgent",
+        "bedrock:AnthropicAgentsListAgents",
+        "bedrock:AnthropicAgentsCreateSession",
+        "bedrock:AnthropicAgentsListSessions"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default"
+    },
+    {
+      "Sid": "OpenSessionsOnTheseAgentsAndRuntimes",
+      "Effect": "Allow",
+      "Action": "bedrock:CreateAnthropicSession",
+      "Resource": [
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-session/*",
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-agent/*",
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-self-hosted",
+        "<RUNTIME_ARN>"
+      ]
+    },
+    {
+      "Sid": "WorkTheAgents",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateAnthropicAgent",
+        "bedrock:GetAnthropicAgent",
+        "bedrock:UpdateAnthropicAgent",
+        "bedrock:ArchiveAnthropicAgent",
+        "bedrock:AnthropicAgentsGetAgent",
+        "bedrock:AnthropicAgentsUpdateAgent",
+        "bedrock:AnthropicAgentsArchiveAgent"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-agent/*"
+    },
+    {
+      "Sid": "UseAnthropicModelsInAgents",
+      "Effect": "Allow",
+      "Action": ["bedrock:CreateAnthropicAgent", "bedrock:UpdateAnthropicAgent"],
+      "Resource": [
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:inference-profile/*.anthropic.*",
+        "arn:aws:bedrock:*::foundation-model/anthropic.*"
+      ]
+    },
+    {
+      "Sid": "WorkTheSessions",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetAnthropicSession",
+        "bedrock:SendAnthropicSessionEvents",
+        "bedrock:GetAnthropicSessionEvents",
+        "bedrock:GetAnthropicSessionEventsWithResponseStream",
+        "bedrock:DeleteAnthropicSession",
+        "bedrock:CreateAnthropicSessionAttachment",
+        "bedrock:AnthropicAgentsGetSession",
+        "bedrock:AnthropicAgentsSendSessionEvents",
+        "bedrock:AnthropicAgentsListSessionEvents",
+        "bedrock:AnthropicAgentsStreamSessionEvents",
+        "bedrock:AnthropicAgentsDeleteSession",
+        "bedrock:AnthropicAgentsCreateSessionAttachment"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-session/*"
+    },
+    {
+      "Sid": "PassOnlyTheSessionRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "<SESSION_ROLE_ARN>",
+      "Condition": {
+        "StringEquals": { "iam:PassedToService": "bedrock.amazonaws.com" },
+        "ArnLike": { "iam:AssociatedResourceArn": [
+          "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-agent/*",
+          "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-session/*"
+        ] }
+      }
+    }
+  ]
+}

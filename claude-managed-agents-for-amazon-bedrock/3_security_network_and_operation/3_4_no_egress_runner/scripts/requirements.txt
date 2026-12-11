@@ -1,0 +1,2 @@
+anthropic>=2.18
+boto3>=1.35

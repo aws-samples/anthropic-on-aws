@@ -1,0 +1,70 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateListAndArchiveAgentsInTheDefaultProject",
+      "Effect": "Allow",
+      "Action": ["bedrock:CreateAnthropicAgent", "bedrock:ListAnthropicAgents", "bedrock:ArchiveAnthropicAgent"],
+      "Resource": [
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default",
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-agent/*"
+      ]
+    },
+    {
+      "Sid": "GiveAgentsAClaudeModel",
+      "Effect": "Allow",
+      "Action": "bedrock:CreateAnthropicAgent",
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:inference-profile/*.anthropic.*"
+    },
+    {
+      "Sid": "RunSessionsOnThisRuntimeOnly",
+      "Effect": "Allow",
+      "Action": "bedrock:CreateAnthropicSession",
+      "Resource": [
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default",
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-agent/*",
+        "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-session/*",
+        "<RUNTIME_ARN>"
+      ]
+    },
+    {
+      "Sid": "WorkItsSessions",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:SendAnthropicSessionEvents",
+        "bedrock:GetAnthropicSessionEventsWithResponseStream",
+        "bedrock:DeleteAnthropicSession"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-session/*"
+    },
+    {
+      "Sid": "PassOnlyTheSessionRoleToAgents",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "<SESSION_ROLE_ARN>",
+      "Condition": {
+        "StringEquals": { "iam:PassedToService": "bedrock.amazonaws.com" },
+        "ArnLike": { "iam:AssociatedResourceArn": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-agent/*" }
+      }
+    },
+    {
+      "Sid": "NetworkInterfacesForTheVpc",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateNetworkInterface",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeSubnets",
+        "ec2:DeleteNetworkInterface",
+        "ec2:AssignPrivateIpAddresses",
+        "ec2:UnassignPrivateIpAddresses"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "WriteItsOwnLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "<FUNCTION_LOG_GROUP_ARN>"
+    }
+  ]
+}

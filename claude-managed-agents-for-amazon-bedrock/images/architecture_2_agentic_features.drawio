@@ -1,0 +1,267 @@
+<mxfile host="drawio.corp.amazon.com" modified="2026-12-07T17:21:30.758Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36" version="21.7.4" etag="6NMpohBxWxKsRERpyFeX" type="device" pages="4">
+  <diagram name="Memory store" id="5-memory-store">
+    <mxGraphModel dx="730" dy="862" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bedrock" value="&lt;b&gt;Amazon Bedrock&lt;/b&gt;: Claude Managed Agents (preview, us-west-2)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;arcSize=4;fillColor=#E6F6F3;strokeColor=#01A88D;verticalAlign=top;align=left;spacingLeft=56;spacingTop=8;" parent="1" vertex="1">
+          <mxGeometry x="300" y="20" width="610" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrockIcon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" parent="1" vertex="1">
+          <mxGeometry x="310" y="28" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="CMA Sandbox&lt;br&gt;agent, system prompt" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="340" y="80" width="320" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="store" value="&lt;b&gt;Memory store&lt;/b&gt;&lt;br&gt;Session A&#39;s facts, /escalation.md&lt;br&gt;(kept by the service)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;" parent="1" vertex="1">
+          <mxGeometry x="690" y="180" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="terminal" value="&lt;b&gt;Your terminal&lt;/b&gt;&lt;br&gt;memory_store.py&lt;br&gt;(signed as the caller role)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#F2F3F3;strokeColor=#232F3E;" parent="1" vertex="1">
+          <mxGeometry x="20" y="160" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;b&gt;1&lt;/b&gt; create store, agent" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.75;exitY=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" parent="1" source="terminal" target="agent" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="&lt;b&gt;2&lt;/b&gt; tell it two facts" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;" parent="1" source="terminal" target="s1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;3&lt;/b&gt; memory_write" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.5;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" parent="1" source="s1" target="store" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;4&lt;/b&gt; read memories, write a note (API)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" parent="1" source="terminal" target="store" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="365" />
+              <mxPoint x="785" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;5&lt;/b&gt; ask the on-call question" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.85;entryX=0;entryY=0.5;" parent="1" source="terminal" target="s2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="&lt;b&gt;6&lt;/b&gt; memory_read" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" parent="1" source="s2" target="store" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="&lt;b&gt;7&lt;/b&gt; reply: the facts and HERON-42" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0.8;entryY=1;dashed=1;" parent="1" source="s2" target="terminal" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="435" y="342" />
+              <mxPoint x="148" y="342" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="&lt;b&gt;8&lt;/b&gt; delete sessions and store" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=0;entryX=0.5;entryY=0;dashed=1;" parent="1" source="terminal" target="bedrock" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="5" />
+              <mxPoint x="605" y="5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1" value="&lt;b&gt;Session A&lt;/b&gt;&lt;br&gt;Claude saves two facts&lt;br&gt;(deleted afterwards)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="360" y="140" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;Session B&lt;/b&gt;&lt;br&gt;new session, empty conversation&lt;br&gt;Claude reads the store" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="360" y="220" width="190" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Multi-agent" id="5-multi-agent">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bedrock" value="&lt;b&gt;Amazon Bedrock&lt;/b&gt;: Claude Managed Agents (preview, us-west-2), one session, one thread per agent" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;arcSize=4;fillColor=#E6F6F3;strokeColor=#01A88D;verticalAlign=top;align=left;spacingLeft=56;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="690" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrockIcon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="1">
+          <mxGeometry x="310" y="28" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="coord" value="&lt;b&gt;Coordinator&lt;/b&gt;&lt;br&gt;no tools, lists 2 agents" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;" vertex="1" parent="1">
+          <mxGeometry x="350" y="115" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="researcher" value="&lt;b&gt;Researcher&lt;/b&gt;&lt;br&gt;bash, holds the ticket log" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;" vertex="1" parent="1">
+          <mxGeometry x="600" y="70" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="writer" value="&lt;b&gt;Writer&lt;/b&gt;&lt;br&gt;no tools" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;" vertex="1" parent="1">
+          <mxGeometry x="600" y="175" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="relay" value="Tool runner relay" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;" vertex="1" parent="1">
+          <mxGeometry x="835" y="70" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="terminal" value="&lt;b&gt;Your terminal&lt;/b&gt;&lt;br&gt;multi_agent.py&lt;br&gt;(signed as the caller role)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#F2F3F3;strokeColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="20" y="105" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="account" value="Your AWS account" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="300" y="320" width="690" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="role" value="Session role&lt;br&gt;(main stack)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="1">
+          <mxGeometry x="350" y="360" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="runtime" value="AgentCore Runtime&lt;br&gt;(main stack)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock_agentcore;" vertex="1" parent="1">
+          <mxGeometry x="560" y="360" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="container" value="Tool runner container&lt;br&gt;one per session, shared by all threads" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#ED7100;" vertex="1" parent="1">
+          <mxGeometry x="805" y="360" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;b&gt;1&lt;/b&gt; create 3 agents, open session" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.2;entryX=0;entryY=0.2;" edge="1" parent="1" source="terminal" target="coord">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;b&gt;2&lt;/b&gt; send one request" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.6;entryX=0;entryY=0.6;" edge="1" parent="1" source="terminal" target="coord">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;3&lt;/b&gt; ask for facts, get them" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="coord" target="researcher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;4&lt;/b&gt; bash" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="researcher" target="relay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;5&lt;/b&gt; dials out, runs bash" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="container" target="relay">
+          <mxGeometry x="-0.45" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="&lt;b&gt;6&lt;/b&gt; send facts, get update" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="coord" target="writer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="&lt;b&gt;7&lt;/b&gt; events, then each thread&#39;s events" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.3;exitY=1;entryX=0.5;entryY=1;dashed=1;" edge="1" parent="1" source="coord" target="terminal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="395" y="280" />
+              <mxPoint x="100" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="&lt;b&gt;8&lt;/b&gt; delete session, archive 3 agents" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=0;entryX=0.5;entryY=0;dashed=1;" edge="1" parent="1" source="terminal" target="bedrock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Event-triggered sessions" id="5-event-triggered">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bedrock" value="&lt;b&gt;Amazon Bedrock&lt;/b&gt;: Claude Managed Agents (preview, us-west-2)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;arcSize=4;fillColor=#E6F6F3;strokeColor=#01A88D;verticalAlign=top;align=left;spacingLeft=56;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="10" width="380" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrockIcon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="1">
+          <mxGeometry x="480" y="18" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" value="Session with the triage agent&lt;br&gt;(no tools; Claude answers in JSON)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;" vertex="1" parent="1">
+          <mxGeometry x="560" y="62" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="terminal" value="&lt;b&gt;Your terminal&lt;/b&gt;&lt;br&gt;event_triggered.py&lt;br&gt;(sets the agent ID in SSM,&lt;br&gt;uploads, then only waits)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#F2F3F3;strokeColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="170" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="account" value="Your AWS account" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="250" width="860" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="S3 bucket (private)&lt;br&gt;inbox/ and outbox/" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;labelPosition=left;verticalLabelPosition=middle;verticalAlign=middle;align=right;spacingRight=6;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="260" y="310" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="eb" value="EventBridge rule&lt;br&gt;Object Created, prefix inbox/" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="1">
+          <mxGeometry x="440" y="390" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" value="Lambda function&lt;br&gt;ticket triage&lt;br&gt;(no URL; reads the&lt;br&gt;agent ID from SSM)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=6;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="640" y="310" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="role" value="Function role&lt;br&gt;(signs CMA calls)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="1">
+          <mxGeometry x="805" y="310" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;b&gt;1&lt;/b&gt; upload inbox/ticket-1042.txt" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.41;exitY=1;entryX=0.21;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="terminal" target="s3">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <mxPoint x="-80" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="&lt;b&gt;2&lt;/b&gt; Object Created" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#E7157B;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3" target="eb">
+          <mxGeometry x="0.3" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;3&lt;/b&gt; invoke (only this rule may)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#E7157B;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.5;entryX=0.5;entryY=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="eb" target="lambda">
+          <mxGeometry x="-0.3" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;4&lt;/b&gt; get the ticket" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#7AA116;fontSize=10;fontColor=#232F3E;exitX=0;exitY=0.2;entryX=1;entryY=0.2;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lambda" target="s3">
+          <mxGeometry x="0.4" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;5&lt;/b&gt; open session, send ticket&lt;br&gt;(SigV4 as function role)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.25;exitY=0;entryX=0.46;entryY=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lambda" target="loop">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-80" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="&lt;b&gt;6&lt;/b&gt; read Claude&#39;s JSON,&lt;br&gt;delete the session" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.58;exitY=1;entryX=0.75;entryY=0;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="loop" target="lambda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="70" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="&lt;b&gt;7&lt;/b&gt; put outbox/ticket-1042.json" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#7AA116;fontSize=10;fontColor=#232F3E;exitX=0;exitY=0.8;entryX=1;entryY=0.8;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lambda" target="s3">
+          <mxGeometry x="-0.3" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="&lt;b&gt;8&lt;/b&gt; read the answer, check it" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.79;exitY=0;entryX=0.58;entryY=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3" target="terminal">
+          <mxGeometry x="0.3" relative="1" as="geometry">
+            <mxPoint x="80" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Scheduled sessions" id="5-scheduled">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bedrock" value="&lt;b&gt;Amazon Bedrock&lt;/b&gt;: Claude Managed Agents (preview, us-west-2)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;arcSize=4;fillColor=#E6F6F3;strokeColor=#01A88D;verticalAlign=top;align=left;spacingLeft=56;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="20" width="400" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrockIcon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="1">
+          <mxGeometry x="770" y="28" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" value="New session each run&lt;br&gt;(agent with the memory toolset,&lt;br&gt;memory store attached read_write)&lt;br&gt;deleted when the run ends" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#01A88D;" vertex="1" parent="1">
+          <mxGeometry x="820" y="90" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="store" value="Memory store&lt;br&gt;/runs/count.md" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="1">
+          <mxGeometry x="936" y="300" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="terminal" value="&lt;b&gt;Your terminal&lt;/b&gt;&lt;br&gt;scheduled.py&lt;br&gt;(signed as the caller role)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontColor=#232F3E;fillColor=#F2F3F3;strokeColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="20" y="170" width="170" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="account" value="Your AWS account" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_account;strokeColor=#CD2264;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#CD2264;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="270" y="20" width="420" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="scheduler" value="EventBridge Scheduler&lt;br&gt;rate(1 minute)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacing=6;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="1">
+          <mxGeometry x="450" y="60" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" value="Lambda function&lt;br&gt;(runs sessions; reads the&lt;br&gt;agent and store IDs from SSM)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=left;align=right;spacing=6;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="450" y="215" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" value="CloudWatch Logs&lt;br&gt;RUN_RESULT lines" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacing=6;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="380" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;b&gt;1&lt;/b&gt; create store and agent,&lt;br&gt;write their IDs to SSM" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.1;entryX=0;entryY=0.05;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="terminal" target="account">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;b&gt;2&lt;/b&gt; scheduled.py turns&lt;br&gt;the schedule on" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.3;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="terminal" target="scheduler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;3&lt;/b&gt; every minute,&lt;br&gt;invoke" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#ED7100;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="scheduler" target="lambda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;4&lt;/b&gt; create session,&lt;br&gt;send prompt (SigV4)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#ED7100;fontSize=10;fontColor=#232F3E;exitX=1;exitY=0.4;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lambda" target="loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;5&lt;/b&gt; Claude reads and writes&lt;br&gt;/runs/count.md" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=classic;strokeColor=#01A88D;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="loop" target="store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="&lt;b&gt;6&lt;/b&gt; log RUN_RESULT,&lt;br&gt;delete session" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#ED7100;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lambda" target="logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="&lt;b&gt;7&lt;/b&gt; read logs and store,&lt;br&gt;turn the schedule off" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;startArrow=none;strokeColor=#232F3E;fontSize=10;fontColor=#232F3E;exitX=0.5;exitY=1;entryX=0;entryY=0.5;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="terminal" target="logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

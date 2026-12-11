@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListInTheDefaultProject",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:ListAnthropicAgents",
+        "bedrock:ListAnthropicSessions",
+        "bedrock:AnthropicAgentsListAgents",
+        "bedrock:AnthropicAgentsListSessions"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default"
+    },
+    {
+      "Sid": "ReadAgents",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetAnthropicAgent",
+        "bedrock:ListAnthropicAgentVersions",
+        "bedrock:AnthropicAgentsGetAgent",
+        "bedrock:AnthropicAgentsListAgentVersions"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-agent/*"
+    },
+    {
+      "Sid": "ReadSessionsAndTheirEvents",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetAnthropicSession",
+        "bedrock:GetAnthropicSessionEvents",
+        "bedrock:AnthropicAgentsGetSession",
+        "bedrock:AnthropicAgentsListSessionEvents"
+      ],
+      "Resource": "arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:project/default/anthropic-session/*"
+    }
+  ]
+}

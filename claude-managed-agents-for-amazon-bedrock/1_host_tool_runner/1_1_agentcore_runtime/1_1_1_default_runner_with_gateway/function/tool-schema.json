@@ -1,0 +1,11 @@
+[
+  {
+    "name": "check_inventory",
+    "description": "Look up a product by its SKU. Returns its name, units in stock, warehouse and next restock date.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "sku": { "type": "string", "description": "Product SKU, for example WIDGET-7" } },
+      "required": ["sku"]
+    }
+  }
+]

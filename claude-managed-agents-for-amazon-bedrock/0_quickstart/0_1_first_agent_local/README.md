@@ -118,7 +118,7 @@ See [`skills.py` L21–L22](1_5_skills/skills.py#L21-L22) for the example. `SKIL
 A skill is a folder with a `SKILL.md` and anything it needs, such as a script and data. The sample's skill is [`1_5_skills/skills/order-report/`](1_5_skills/skills/order-report/).
 
 > [!WARNING]
-> **To verify.** The file tools work only in the workspace and `capability_directories` (see [1.2](#12-native-tools)). `local_runner.py` adds every mounted folder to that list ([L89](local_runner.py#L89)), so Claude can read `/opt/skills`. Only `sandbox_path` skills work in the preview, so the skill must be in the tool runner's file system: mounted here, or copied into the image on AgentCore Runtime (see [2.2](../../1_host_tool_runner/)). An agent can name up to 20 paths. A skill can only use what the container has. This one has bash, coreutils and Python.
+> **To verify.** The file tools work only in the workspace and `capability_directories` (see [1.2](#12-native-tools)). `local_runner.py` adds every mounted folder to that list ([L89](local_runner.py#L89)), so Claude can read `/opt/skills`. Only `sandbox_path` skills work in the preview, so the skill must be in the tool runner's file system: mounted here, or copied into the image on AgentCore Runtime (see [1.1.2](../../1_host_tool_runner/1_1_agentcore_runtime/1_1_2_custom_image/)). An agent can name up to 20 paths. A skill can only use what the container has. This one has bash, coreutils and Python.
 
 
 
@@ -132,6 +132,7 @@ A skill is a folder with a `SKILL.md` and anything it needs, such as a script an
 | Docker, Finch or Podman, running. Set `CONTAINER_TOOL` in [`sample.env`](sample.env) if it isn't Docker. The tool runner has native builds for Apple silicon (arm64) and Intel (x86-64) | `docker info` |
 | Authenticated to AWS account | `aws sts get-caller-identity` |
 | Node.js 18 or later, for the CDK stack in [`infra/`](infra/). | `node --version` |
+| The tool runner, downloaded once. The samples start it from `common/tool_runner/bin/` | From the repository root, run `./common/get_tool_runner.sh` |
 
 ### Step 1: Deploy the IAM roles
 

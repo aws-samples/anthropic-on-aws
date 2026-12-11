@@ -58,3 +58,4 @@ Each folder's README will list its samples and their status.
 - `uv` 
 - Docker, Finch or Podman, running. 
 - Node.js 18 or later. 
+- The tool runner, downloaded once. From the repository root run `./common/get_tool_runner.sh`. It fetches the bundle that the Amazon Bedrock service team publishes in the user guide and unpacks it into `common/tool_runner/`.
