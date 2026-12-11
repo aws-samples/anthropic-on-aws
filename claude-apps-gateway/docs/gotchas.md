@@ -465,14 +465,16 @@ their own traps. The key/effect table lives in the
 `enabled` has no default, and `text` only applies when it's truthy. Write
 `banner: { enabled: true, text: "…" }`.
 
-**The Chat tab is hidden unless you ask for it.**
-Cowork and Code default *on*; Chat does not. A `desktop` block that omits
-`chatTabEnabled: true` silently costs Desktop users that tab — nothing in the boot log or
-the bootstrap response flags it. Through 2.1.221 the key wasn't in the schema at all, so
-there was no way to re-enable it from either side (filed upstream as
-[anthropics/claude-code#83723](https://github.com/anthropics/claude-code/issues/83723),
-fixed in 2.1.227, which this example now pins past). It's now a choice rather than a dead
-end, but the default still costs you the tab.
+**Chat and Cowork follow `desktopHome`, not the old tab keys.**
+Claude Desktop accepts `chatTabEnabled`, `coworkTabEnabled` and
+`chatAdvancedFileAnalysisEnabled` only until December 17, 2026. After that, newer releases
+ignore them, so a policy that hid Chat or Cowork with them shows both again. Current
+releases also read an unset `desktopHome` as `standard` (Chat and Cowork on). To keep them
+off, set `desktopHome: off`; `isClaudeCodeForDesktopEnabled` still decides the Code tab.
+The value is lowercase only: on this example's pin, `desktopHome: Standard` fails boot with
+`invalid_enum_value`. See the
+[managed configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration) for the
+transition dates.
 
 **A bad value crash-loops the ECS task; an unknown key only warns.**
 The block is checked at boot against the Claude Desktop schema bundled with the pinned

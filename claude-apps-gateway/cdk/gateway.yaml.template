@@ -244,12 +244,12 @@ managed:
       # Chat — read "Choose cli or code" in the config reference before renaming.
       # desktop:
       #   modelDiscoveryEnabled: false          # rely only on availableModels above
-      #   coworkTabEnabled: true
+      #   # Chat and Cowork: standard (on) or off (only Code). Lowercase only; another
+      #   # value fails boot. Unset reads as standard. Replaces chatTabEnabled,
+      #   # coworkTabEnabled and chatAdvancedFileAnalysisEnabled, which Claude Desktop
+      #   # ignores from December 17, 2026.
+      #   desktopHome: standard
       #   isClaudeCodeForDesktopEnabled: true
-      #   # Chat tab is HIDDEN unless set true (Cowork and Code default on). Both of
-      #   # these keys need gateway >= 2.1.227 — on an older pin they fail boot.
-      #   chatTabEnabled: true
-      #   chatAdvancedFileAnalysisEnabled: false  # no effect if permissions.deny blocks Bash
       #   # These three need gateway >= 2.1.232. disabledBuiltinTools is UNIONED with
       #   # the list derived from bare-tool-name permissions.deny above (so it can only
       #   # disable more, never re-enable); coworkEgressAllowedHosts REPLACES the list
