@@ -454,31 +454,24 @@ section. A full Desktop deployment sets both.
 
 ---
 
-## 20. Three ways the `desktop` block itself bites  **[hit live]**
+## 20. Two ways the `desktop` block itself bites  **[hit live]**
 
 Once `/user/bootstrap` is serving (gotcha 19), the contents of the `desktop` block have
 their own traps. The key/effect table lives in the
-[README](../README.md#claude-desktop-overlay); these are the three failure modes.
+[README](../README.md#claude-desktop-overlay); these are the two failure modes.
 
 **A banner with only `text:` renders nothing.**  **[hit live]**
 `banner: { text: "…" }` looks correct and boots clean, but Desktop shows no banner:
 `enabled` has no default, and `text` only applies when it's truthy. Write
 `banner: { enabled: true, text: "…" }`.
 
-**The Chat tab is hidden unless you ask for it.**
-Cowork and Code default *on*; Chat does not. A `desktop` block that omits
-`chatTabEnabled: true` silently costs Desktop users that tab — nothing in the boot log or
-the bootstrap response flags it. Through 2.1.221 the key wasn't in the schema at all, so
-there was no way to re-enable it from either side (filed upstream as
-[anthropics/claude-code#83723](https://github.com/anthropics/claude-code/issues/83723),
-fixed in 2.1.227, which this example now pins past). It's now a choice rather than a dead
-end, but the default still costs you the tab.
-
 **A bad value crash-loops the ECS task; an unknown key only warns.**
 The block is checked at boot against the Claude Desktop schema bundled with the pinned
 gateway. Boot fails — the container exits, ECS restarts it, and the service never
 stabilises — on a recognized key whose value Desktop would reject or silently drop (an
-empty value, a new choice in a fixed list of values), a likely typo of a key or sub-key
+empty value, a new choice in a fixed list of values, or a value outside that list such as
+`desktopHome: Standard`, which fails with `invalid_enum_value` because only `standard` and
+`off` are accepted), a likely typo of a key or sub-key
 you can set (`disable_auto_updates`, `banner.txet`; for a key the error suggests the
 name), a legacy alias of a current key, a key Desktop reads only from MDM such as
 `bootstrapUrl`, a key the gateway computes itself (the inference connection, the model

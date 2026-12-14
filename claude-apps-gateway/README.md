@@ -289,9 +289,8 @@ as a flat key name:
 | Key | Effect |
 |---|---|
 | `modelDiscoveryEnabled` | Whether Desktop fetches `/v1/models` for its picker; `false` relies solely on the policy's model list |
-| `coworkTabEnabled`, `isClaudeCodeForDesktopEnabled` | Show or hide the Cowork and Code tabs; both show unless set `false` |
-| `chatTabEnabled` | Show or hide the Chat tab — **hidden unless set `true`** |
-| `chatAdvancedFileAnalysisEnabled` | Let Claude run code in a local sandbox from the Chat tab to analyse attached files it can't read natively (spreadsheets, presentations). Off unless set `true`; no effect when the policy's `permissions.deny` disables `Bash` |
+| `desktopHome` | Chat and Cowork: `standard` turns them on, `off` turns them off and leaves only Code; unset means `standard`. Lowercase only: another value, such as `Standard`, fails gateway boot |
+| `isClaudeCodeForDesktopEnabled` | Show or hide the Code tab; shows unless set `false` |
 | `isDesktopExtensionEnabled`, `isDesktopExtensionSignatureRequired` | Desktop extension loading and signature checks |
 | `isLocalDevMcpEnabled` | Allow locally defined MCP servers |
 | `disableAutoUpdates`, `autoUpdaterEnforcementHours` | Auto-update policy |
@@ -300,9 +299,9 @@ as a flat key name:
 | `coworkEgressAllowedHosts` | Cowork egress allowlist — **replaces** the list derived from `sandbox.network.allowedDomains` |
 | `managedMcpServers` | Desktop-only, and an **array** of entries — not the CLI's object, so don't copy one into the other. To push MCP servers to *CLI* clients, set `managedMcpServers` (an object keyed by server name) in the `cli` block instead; that needs **≥ 2.1.259**, which this pin satisfies. Only the `.mcp.json` spelling `mcpServers` is rejected in a `cli` block |
 
-Three traps bite here — a banner that renders nothing, a silently missing Chat tab, and a
-bad value that crash-loops the ECS task; all three are written up in
-[`docs/gotchas.md`](docs/gotchas.md#20-three-ways-the-desktop-block-itself-bites--hit-live).
+Two traps bite here — a banner that renders nothing, and a bad value that crash-loops the
+ECS task; both are written up in
+[`docs/gotchas.md`](docs/gotchas.md#20-two-ways-the-desktop-block-itself-bites--hit-live).
 
 If you don't deploy Claude Desktop, leave `desktop` out entirely — `/user/bootstrap` then
 returns `404` for every user, which is the safe default. Either way, `/user/bootstrap` is
