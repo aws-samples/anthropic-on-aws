@@ -442,7 +442,7 @@ config, so a fleet that only uses the CLI is never accidentally exposing a Deskt
 base layer to opt in everyone who inherits it. `desktop: {}` alone is enough; the optional
 feature gates (`isLocalDevMcpEnabled`, `banner`, …) are documented on capability 2 in the
 [README](../README.md#claude-desktop-overlay). The gateway server must be on **v2.1.203+**
-(this example pins 2.1.332). The template ships this block commented out —
+(this example pins 2.1.345). The template ships this block commented out —
 [`cdk/gateway.yaml.template`](../cdk/gateway.yaml.template), under the `match: {}` policy.
 
 **Not the same as** `parentSettingsBehavior: "merge"`. That key governs a *different*
@@ -476,10 +476,12 @@ you can set (`disable_auto_updates`, `banner.txet`; for a key the error suggests
 name), a legacy alias of a current key, a key Desktop reads only from MDM such as
 `bootstrapUrl`, a key the gateway computes itself (the inference connection, the model
 list, the OTLP relay), and, from 2.1.300, any key whose name starts with `selfHosted`. A key the bundled schema doesn't know at all, and on this example's pin
-(2.1.332; sub-keys from 2.1.321) most unknown sub-keys inside a known key, doesn't fail
+(2.1.345; sub-keys from 2.1.321) most unknown sub-keys inside a known key, doesn't fail
 boot: the gateway logs `unknown to the apps gateway's bundled Claude Desktop schema (it
-may be newer). Sent to Claude Desktop as written.` and starts. Read the boot log after
-adding a key, and re-probe when you bump.
+may be newer). Sent to Claude Desktop as written.` and starts. Two more cases start with
+a warning instead of failing: from 2.1.340, the settings Claude Desktop stops accepting on
+December 17, 2026, such as `chatTabEnabled`, and from 2.1.341, a setting Claude Desktop
+has already removed. Read the boot log after adding a key, and re-probe when you bump.
 Probe a new key against the pinned binary before shipping it:
 
 ```bash
@@ -555,8 +557,9 @@ Claude tables — "Global Cross-region Inference" and "Geo and In-region Cross-r
   `global.anthropic.*`, which is list price. Separately from the tier premium, gateways before
   2.1.286 under-count on every tier: they meter 1-hour cache writes at the 5-minute rate and
   count only the first model call's input tokens on streamed turns that run a server-side tool.
-  2.1.286 fixed the 1-hour rate only for the built-in rates: a `pricing.overrides` row has one
-  `cache_write` rate and still meters 1-hour writes at it (see
+  2.1.286 fixed the 1-hour rate only for the built-in rates: a `pricing.overrides` row with one
+  `cache_write` rate still meters 1-hour writes at it. From 2.1.334 a row can set
+  `cache_write_5m` and `cache_write_1h` instead (see
   [README §5](../README.md#metering-at-your-real-bedrock-rate-endpoint-tier-and-negotiated-rates)).
 - **Bedrock geographic profiles** (swapped in for data residency — see [`cdk/README.md`
   "Regions & data residency"](../cdk/README.md#regions--data-residency)): one line corrects
