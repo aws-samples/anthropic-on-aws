@@ -1,6 +1,12 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-15
+
+- [AWS Cost Categories now supports Amazon Bedrock product attributes](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/) — *AWS What's New* (Tue, 15 Dec 2026 14:37:00 GMT)
+- [Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/) — *AWS What's New* (Tue, 15 Dec 2026 08:00:00 GMT)
+- [Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/) — *AWS What's New* (Mon, 14 Dec 2026 08:00:00 GMT)
+
 ## 2026-12-11
 
 - [Introducing Claude Managed Agents for Amazon Bedrock (preview)](https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/) — *AWS Machine Learning Blog* (Fri, 11 Dec 2026 16:12:47 +0000)
