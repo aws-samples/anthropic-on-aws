@@ -113,7 +113,7 @@ The gateway uses **global** cross-region inference profiles (e.g., `global.anthr
 
 ### 4. Claude Code versions: one pin, two axes
 
-**This example is built and validated on Claude Code `2.1.332`.** That single version is the
+**This example is built and validated on Claude Code `2.1.345`.** That single version is the
 gateway server: it sets `CLAUDE_VERSION` in [`cdk/scripts/setup.sh`](cdk/scripts/setup.sh) and
 `claudeVersion` in [`cdk/bin/app.ts`](cdk/bin/app.ts), drives the binary download, and is baked
 into the container image. Everything documented in this README describes that version's
@@ -638,10 +638,13 @@ still reports list price. A discount has no such client floor.
   them *instead of* `multiplier: 1.1`, not with it (both together meter 1.21×). Name each model
   by the id the gateway sends Bedrock, date suffix included where the model has one: an
   undated `us.anthropic.claude-haiku-4-5` row matches nothing. A model you don't list
-  silently falls back to list price. A row has one `cache_write` rate and the meter applies
-  it to one-hour cache writes too, so with `promptCacheTtl: 1h` these rows under-count
-  them (geo-tier Opus 5: 6.875 metered, 11.00 billed). The built-in rates, which `multiplier`
-  scales, price both TTLs correctly on gateway 2.1.286 and later.
+  silently falls back to list price. Each of these rows has one `cache_write` rate, and the
+  meter applies it to one-hour cache writes too, so with `promptCacheTtl: 1h` these rows
+  under-count them (geo-tier Opus 5: 6.875 metered, 11.00 billed). From gateway 2.1.334 a
+  row can price the two apart: replace `cache_write` with `cache_write_5m` and
+  `cache_write_1h` (`cache_write_5m: 6.875, cache_write_1h: 11.00` for geo-tier Opus 5).
+  The built-in rates, which `multiplier` scales, price both TTLs correctly on gateway
+  2.1.286 and later.
 - **More than one upstream on different rate cards** — `multiplier` is a single value for the
   whole gateway, so the failover stacks the template sketches (an in-region primary with a
   global fallback, or `bedrock` alongside a first-party upstream on its own rate card and its
