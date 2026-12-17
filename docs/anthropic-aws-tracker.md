@@ -1,6 +1,10 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-17
+
+- [Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2](https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/) — *AWS Machine Learning Blog* (Thu, 17 Dec 2026 18:31:34 +0000)
+
 ## 2026-12-15
 
 - [AWS Cost Categories now supports Amazon Bedrock product attributes](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/) — *AWS What's New* (Tue, 15 Dec 2026 14:37:00 GMT)
