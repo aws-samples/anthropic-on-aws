@@ -24,7 +24,9 @@ def handler(event, _context):
     """
     logging.info("Received event: %s", json.dumps(event))
     message = event.get("arguments", {}).get("message")
-    owner_id = event.get("arguments", {}).get("ownerId")
+    # ownerId is injected by the AppSync request template from the caller's
+    # Cognito identity ($ctx.identity.sub); it is never taken from arguments.
+    owner_id = event.get("ownerId")
     conversation_id = event.get("arguments", {}).get("conversationId")
 
     if not message:
@@ -35,6 +37,9 @@ def handler(event, _context):
         raise ValueError("Conversation ID is required")
 
     conversation = get_conversation(conversation_id)
+    if conversation and conversation.get("ownerId") != owner_id:
+        logging.warning("Rejected access to a conversation owned by another user")
+        raise PermissionError("Not authorized to access this conversation")
     if conversation:
         messages = conversation.get("messages", [])
         logging.info("Retrieved messages: %s", messages)

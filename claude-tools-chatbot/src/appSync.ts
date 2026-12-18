@@ -1,4 +1,3 @@
-import { Duration, Expiration } from 'aws-cdk-lib';
 import {
   AuthorizationType,
   GraphqlApi,
@@ -40,12 +39,11 @@ export class AppSyncResources extends Construct {
             userPool: props.userPool,
           },
         },
+        // The resolver Lambda calls the API with its IAM role (SigV4) rather
+        // than a long-lived API key. End users only use Cognito User Pools.
         additionalAuthorizationModes: [
           {
-            authorizationType: AuthorizationType.API_KEY,
-            apiKeyConfig: {
-              expires: Expiration.after(Duration.days(365)),
-            },
+            authorizationType: AuthorizationType.IAM,
           },
         ],
       },
@@ -95,13 +93,30 @@ export class AppSyncResources extends Construct {
       ),
     });
 
+    // Enforce that users can only subscribe to their own conversations.
+    this.graphqlApi.addNoneDataSource('SubscriptionAuthDataSource').createResolver(
+      'ConversationUpdated',
+      {
+        typeName: 'Subscription',
+        fieldName: 'conversationUpdated',
+        requestMappingTemplate: MappingTemplate.fromFile(
+          './src/resources/graphql/Subscription.ConversationUpdated.req.vtl',
+        ),
+        responseMappingTemplate: MappingTemplate.fromFile(
+          './src/resources/graphql/Subscription.ConversationUpdated.res.vtl',
+        ),
+      },
+    );
+
     props.messageProcessorLambda.addEnvironment(
       'APPSYNC_API_ENDPOINT',
       this.graphqlApi.graphqlUrl,
     );
-    props.messageProcessorLambda.addEnvironment(
-      'APPSYNC_API_KEY',
-      this.graphqlApi.apiKey!,
+    // Scope the Lambda to exactly the operations it needs.
+    this.graphqlApi.grantQuery(props.messageProcessorLambda, 'getConversation');
+    this.graphqlApi.grantMutation(
+      props.messageProcessorLambda,
+      'updateConversation',
     );
   }
 }

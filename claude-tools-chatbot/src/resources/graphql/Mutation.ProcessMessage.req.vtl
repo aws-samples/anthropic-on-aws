@@ -1,7 +1,10 @@
+## The conversation owner is always the authenticated Cognito user. Any
+## client-supplied owner is ignored so a caller cannot act as another user.
 {
   "version": "2018-05-29",
   "operation": "Invoke",
   "payload": {
-    "arguments": $utils.toJson($context.arguments)
+    "arguments": $utils.toJson($context.arguments),
+    "ownerId": $utils.toJson($context.identity.sub)
   }
 }

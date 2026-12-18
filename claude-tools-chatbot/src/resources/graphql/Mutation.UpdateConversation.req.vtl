@@ -3,6 +3,9 @@
  "role": $ctx.args.message.role
 })
 
+## Only the backend (IAM) may call this mutation (see schema). The condition
+## additionally ensures an existing conversation can only be appended to by
+## its owner and its ownerId can never be reassigned.
 {
   "version": "2017-02-28",
   "operation": "UpdateItem",
@@ -22,5 +25,10 @@
       ":newMessage": { "L": [$util.dynamodb.toDynamoDBJson($newMessage)] },
       ":ownerId": $util.dynamodb.toDynamoDBJson($ctx.args.ownerId)
     }
+  },
+  "condition": {
+    "expression": "attribute_not_exists(conversationId) OR #ownerId = :ownerId",
+    "expressionNames": { "#ownerId": "ownerId" },
+    "expressionValues": { ":ownerId": $util.dynamodb.toDynamoDBJson($ctx.args.ownerId) }
   }
 }
