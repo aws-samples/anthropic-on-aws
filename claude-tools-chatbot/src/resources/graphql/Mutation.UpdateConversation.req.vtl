@@ -27,6 +27,8 @@
     }
   },
   "condition": {
-    "expression": "attribute_not_exists(conversationId) OR #ownerId = :ownerId"
+    "expression": "attribute_not_exists(conversationId) OR #ownerId = :ownerId",
+    "expressionNames": { "#ownerId": "ownerId" },
+    "expressionValues": { ":ownerId": $util.dynamodb.toDynamoDBJson($ctx.args.ownerId) }
   }
 }
