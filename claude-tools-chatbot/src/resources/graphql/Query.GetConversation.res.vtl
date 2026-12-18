@@ -1,1 +1,9 @@
+#if($ctx.error)
+  $util.error($ctx.error.message, $ctx.error.type)
+#end
+## Cognito users may only read their own conversations. A non-owner gets null,
+## the same as a missing conversation, so existence is not disclosed.
+#if($util.authType() == "User Pool Authorization" && $ctx.result && $ctx.result.ownerId != $ctx.identity.sub)
+  #return
+#end
 $utils.toJson($ctx.result)

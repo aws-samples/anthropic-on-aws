@@ -57,10 +57,7 @@ this.graphqlApi = new GraphqlApi(this, 'graphqlApi', {
     },
     additionalAuthorizationModes: [
       {
-        authorizationType: AuthorizationType.API_KEY,
-        apiKeyConfig: {
-          expires: Expiration.after(Duration.days(365)),
-        },
+        authorizationType: AuthorizationType.IAM,
       },
     ],
   },

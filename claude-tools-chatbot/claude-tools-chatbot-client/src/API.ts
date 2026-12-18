@@ -101,7 +101,6 @@ export type ToolUse = {
 export type ProcessMessageMutationVariables = {
   conversationId: string;
   message: MessageInput;
-  ownerId: string;
 };
 
 export type ProcessMessageMutation = {

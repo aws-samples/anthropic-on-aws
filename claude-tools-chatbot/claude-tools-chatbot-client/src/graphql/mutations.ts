@@ -11,12 +11,10 @@ type GeneratedMutation<InputType, OutputType> = string & {
 export const processMessage = /* GraphQL */ `mutation ProcessMessage(
   $conversationId: String!
   $message: MessageInput!
-  $ownerId: String!
 ) {
   processMessage(
     conversationId: $conversationId
     message: $message
-    ownerId: $ownerId
   ) {
     conversationId
     messages {

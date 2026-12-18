@@ -3,20 +3,44 @@
 import os
 import json
 import logging
+from urllib.parse import urlparse
+import boto3
+from botocore.auth import SigV4Auth
+from botocore.awsrequest import AWSRequest
 from gql import gql, Client
 from gql.transport.requests import RequestsHTTPTransport
+from requests.auth import AuthBase
 
 logger = logging.getLogger()
 logger.setLevel("INFO")
 
-# Set up the AppSync API endpoint and API key
 APPSYNC_API_ENDPOINT = os.environ["APPSYNC_API_ENDPOINT"]
-APPSYNC_API_KEY = os.environ["APPSYNC_API_KEY"]
+AWS_REGION = os.environ["AWS_REGION"]
+_session = boto3.Session()
 
-# Create a GraphQL client using the RequestsHTTPTransport
-transport = RequestsHTTPTransport(
-    url=APPSYNC_API_ENDPOINT, headers={"x-api-key": APPSYNC_API_KEY}
-)
+
+class AppSyncSigV4Auth(AuthBase):
+    """Sign AppSync requests with the Lambda role's credentials (IAM auth)."""
+
+    def __call__(self, request):
+        aws_request = AWSRequest(
+            method=request.method,
+            url=request.url,
+            data=request.body,
+            headers={
+                "Content-Type": "application/json",
+                "Host": urlparse(request.url).netloc,
+            },
+        )
+        SigV4Auth(_session.get_credentials(), "appsync", AWS_REGION).add_auth(
+            aws_request
+        )
+        request.headers.update(dict(aws_request.headers))
+        return request
+
+
+# Create a GraphQL client using the RequestsHTTPTransport with IAM auth
+transport = RequestsHTTPTransport(url=APPSYNC_API_ENDPOINT, auth=AppSyncSigV4Auth())
 client = Client(transport=transport)
 
 GET_CONVERSATION_QUERY = gql(

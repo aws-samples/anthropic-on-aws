@@ -1,0 +1,8 @@
+## Only allow users to subscribe to their own conversations.
+#if($ctx.identity.sub != $ctx.args.ownerId)
+  $util.unauthorized()
+#end
+{
+  "version": "2018-05-29",
+  "payload": {}
+}

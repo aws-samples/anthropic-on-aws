@@ -133,7 +133,6 @@ const ChatBot: React.FC = () => {
       await client.graphql({
         query: mutations.processMessage,
         variables: {
-          ownerId: ownerId!,
           message: {
             content: [{ text: userInput }],
             role: 'user',
