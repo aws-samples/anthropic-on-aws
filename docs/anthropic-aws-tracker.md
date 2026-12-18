@@ -1,6 +1,10 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-18
+
+- [Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/) — *AWS What's New* (Fri, 18 Dec 2026 08:00:00 GMT)
+
 ## 2026-12-17
 
 - [Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2](https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/) — *AWS Machine Learning Blog* (Thu, 17 Dec 2026 18:31:34 +0000)
