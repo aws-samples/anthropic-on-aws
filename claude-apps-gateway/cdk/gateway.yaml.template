@@ -342,9 +342,11 @@ managed:
 #   #   - { upstream: bedrock, model: us.anthropic.claude-haiku-4-5-20251001-v1:0, input: 1.10, output: 5.50, cache_read: 0.11, cache_write: 1.375 }
 #   # All four rates are REQUIRED and each must be > 0 — omit one and boot fails with the
 #   # unhelpful "Expected number, received nan", and a zero-rated cache read is rejected.
-#   # There is only ONE cache_write rate, but Bedrock prices 5m and 1h cache writes apart
+#   # Each row above has ONE cache_write rate, but Bedrock prices 5m and 1h cache writes apart
 #   # (geo-tier Opus 5: 6.875 vs 11.00). The meter applies it to both, so with promptCacheTtl: 1h
-#   # these rows under-count the 1h writes; `multiplier` alone prices them right.
+#   # these rows under-count the 1h writes; `multiplier` alone prices them right. From gateway
+#   # 2.1.334 a row can price them apart instead: replace cache_write with cache_write_5m and
+#   # cache_write_1h (cache_write_5m: 6.875, cache_write_1h: 11.00 for the Opus 5 row).
 #   # `upstream` must name an upstreams[] entry; the bedrock entry above sets no explicit
 #   # `name:`, so it is addressable as its provider, `bedrock`. An unknown name fails boot
 #   # with "references unknown upstream '...'".
