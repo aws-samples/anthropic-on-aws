@@ -1,6 +1,12 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-21
+
+- [Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/) — *AWS What's New* (Mon, 21 Dec 2026 20:25:00 GMT)
+- [Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/) — *AWS What's New* (Mon, 21 Dec 2026 15:00:00 GMT)
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS](https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/) — *AWS Machine Learning Blog* (Mon, 21 Dec 2026 19:58:28 +0000)
+
 ## 2026-12-18
 
 - [Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/) — *AWS What's New* (Fri, 18 Dec 2026 08:00:00 GMT)
