@@ -1,6 +1,10 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-23
+
+- [Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/) — *AWS Machine Learning Blog* (Tue, 22 Dec 2026 23:26:22 +0000)
+
 ## 2026-12-21
 
 - [Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/) — *AWS What's New* (Mon, 21 Dec 2026 20:25:00 GMT)
