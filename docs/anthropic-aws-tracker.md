@@ -1,6 +1,10 @@
 # Anthropic on AWS — news tracker
 
 
+## 2026-12-24
+
+- [Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/) — *AWS What's New* (Wed, 23 Dec 2026 16:00:00 GMT)
+
 ## 2026-12-23
 
 - [Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/) — *AWS Machine Learning Blog* (Tue, 22 Dec 2026 23:26:22 +0000)
