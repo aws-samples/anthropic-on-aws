@@ -36,6 +36,7 @@ export const putPrompt = /* GraphQL */ `mutation PutPrompt(
 >;
 export const updatePrompt = /* GraphQL */ `mutation UpdatePrompt(
   $id: ID!
+  $owner: String!
   $prompt: String
   $updatedPrompt: String
   $task: String
@@ -44,6 +45,7 @@ export const updatePrompt = /* GraphQL */ `mutation UpdatePrompt(
 ) {
   updatePrompt(
     id: $id
+    owner: $owner
     prompt: $prompt
     updatedPrompt: $updatedPrompt
     task: $task
@@ -94,8 +96,18 @@ export const putTask = /* GraphQL */ `mutation PutTask($originalPrompt: String!,
   APITypes.PutTaskMutationVariables,
   APITypes.PutTaskMutation
 >;
-export const updateTask = /* GraphQL */ `mutation UpdateTask($id: ID!, $distilledTask: String, $status: TaskStatus) {
-  updateTask(id: $id, distilledTask: $distilledTask, status: $status) {
+export const updateTask = /* GraphQL */ `mutation UpdateTask(
+  $id: ID!
+  $owner: String!
+  $distilledTask: String
+  $status: TaskStatus
+) {
+  updateTask(
+    id: $id
+    owner: $owner
+    distilledTask: $distilledTask
+    status: $status
+  ) {
     id
     originalPrompt
     distilledTask

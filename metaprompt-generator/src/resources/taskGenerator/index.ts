@@ -110,6 +110,9 @@ export const lambdaHandler = async (event: any): Promise<void> => {
   } catch (error) {
     console.error('Error distilling task:', error);
     // Update the status to "ERROR" if an error occurs during task distillation
+    // If the update was rejected because the record does not exist or is not
+    // owned by `owner`, this update is rejected too and the execution fails,
+    // which is the intended outcome.
     await apolloClient.mutate({
       mutation: UPDATE_TASK_MUTATION,
       variables: {
