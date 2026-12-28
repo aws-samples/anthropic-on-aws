@@ -1,4 +1,3 @@
-import { Duration, Expiration } from 'aws-cdk-lib';
 import {
   AuthorizationType,
   GraphqlApi,
@@ -8,7 +7,6 @@ import {
 } from 'aws-cdk-lib/aws-appsync';
 import { IUserPool } from 'aws-cdk-lib/aws-cognito';
 import { TableV2 } from 'aws-cdk-lib/aws-dynamodb';
-import { IRole } from 'aws-cdk-lib/aws-iam';
 import { IFunction } from 'aws-cdk-lib/aws-lambda';
 import { RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
@@ -19,7 +17,6 @@ interface AppSyncResourcesProps {
   promptGeneratorLambda: IFunction;
   taskDistillerLambda: IFunction;
   userPool: IUserPool;
-  authenticatedRole: IRole;
 }
 
 export class AppSyncResources extends Construct {
@@ -44,22 +41,20 @@ export class AppSyncResources extends Construct {
             userPool: props.userPool,
           },
         },
+        // The backend Lambdas call the API with their IAM role (SigV4) rather
+        // than a long-lived API key. End users only use Cognito User Pools.
         additionalAuthorizationModes: [
           {
-            authorizationType: AuthorizationType.API_KEY,
-            apiKeyConfig: {
-              expires: Expiration.after(Duration.days(365)),
-            },
+            authorizationType: AuthorizationType.IAM,
           },
         ],
       },
       xrayEnabled: true,
     });
 
-    this.graphQlApi.grantMutation(props.promptGeneratorLambda);
-    this.graphQlApi.grantMutation(props.taskDistillerLambda);
-    this.graphQlApi.grantSubscription(props.authenticatedRole);
-    this.graphQlApi.grantQuery(props.authenticatedRole);
+    // Scope each Lambda to exactly the mutation it calls.
+    this.graphQlApi.grantMutation(props.promptGeneratorLambda, 'updatePrompt');
+    this.graphQlApi.grantMutation(props.taskDistillerLambda, 'updateTask');
 
     const promptsTableDataSource = this.graphQlApi.addDynamoDbDataSource(
       'PromptsTableDataSource',
@@ -76,6 +71,36 @@ export class AppSyncResources extends Construct {
 
     // Task Resolvers
     this.createTaskResolvers(tasksTableDataSource);
+
+    // Subscription Resolvers
+    this.createSubscriptionResolvers();
+  }
+
+  // Enforce that users can only subscribe to their own prompts and tasks.
+  private createSubscriptionResolvers() {
+    const dataSource = this.graphQlApi.addNoneDataSource(
+      'SubscriptionAuthDataSource',
+    );
+    const fields: [string, string][] = [
+      ['promptGenerated', 'PromptGenerated'],
+      ['promptUpdated', 'PromptUpdated'],
+      ['promptDeleted', 'PromptDeleted'],
+      ['taskGenerated', 'TaskGenerated'],
+      ['taskUpdated', 'TaskUpdated'],
+      ['taskDeleted', 'TaskDeleted'],
+    ];
+    for (const [fieldName, name] of fields) {
+      dataSource.createResolver(name, {
+        typeName: 'Subscription',
+        fieldName,
+        requestMappingTemplate: MappingTemplate.fromFile(
+          `./src/resources/graphql/Subscription.${name}.req.vtl`,
+        ),
+        responseMappingTemplate: MappingTemplate.fromFile(
+          `./src/resources/graphql/Subscription.${name}.res.vtl`,
+        ),
+      });
+    }
   }
 
   private createPromptResolvers(dataSource: any) {

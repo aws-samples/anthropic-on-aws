@@ -1,0 +1,8 @@
+## Only allow users to subscribe to their own records.
+#if($ctx.identity.sub != $ctx.args.owner)
+  $util.unauthorized()
+#end
+{
+  "version": "2018-05-29",
+  "payload": {}
+}

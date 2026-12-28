@@ -1,41 +1,17 @@
 import Anthropic from '@anthropic-ai/sdk';
-import {
-  ApolloClient,
-  InMemoryCache,
-  gql,
-  createHttpLink,
-} from '@apollo/client';
-import { setContext } from '@apollo/client/link/context';
+import { gql } from '@apollo/client';
 import { promptTemplate } from './prompt';
 import { typeDefs } from './typeDefs';
+import { createAppSyncClient } from '../shared/appSyncClient';
 
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
-const APPSYNC_ENDPOINT = process.env.APPSYNC_ENDPOINT;
-const APPSYNC_API_KEY = process.env.APPSYNC_API_KEY;
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL;
 
 const anthropic = new Anthropic({
   apiKey: ANTHROPIC_API_KEY,
 });
 
-const httpLink = createHttpLink({
-  uri: APPSYNC_ENDPOINT,
-});
-
-const authLink = setContext((_, { headers }) => {
-  return {
-    headers: {
-      ...headers,
-      'x-api-key': APPSYNC_API_KEY,
-    },
-  };
-});
-
-const apolloClient = new ApolloClient({
-  link: authLink.concat(httpLink),
-  cache: new InMemoryCache(),
-  typeDefs: typeDefs,
-});
+const apolloClient = createAppSyncClient(typeDefs);
 
 enum TaskStatus {
   PENDING = 'PENDING',
@@ -45,8 +21,13 @@ enum TaskStatus {
 }
 
 const UPDATE_TASK_MUTATION_WITH_DISTILLED_TASK = gql`
-  mutation UpdateTask($id: ID!, $status: TaskStatus!, $distilledTask: String) {
-    updateTask(id: $id, status: $status, distilledTask: $distilledTask) {
+  mutation UpdateTask(
+    $id: ID!
+    $owner: String!
+    $status: TaskStatus!
+    $distilledTask: String
+  ) {
+    updateTask(id: $id, owner: $owner, status: $status, distilledTask: $distilledTask) {
       id
       owner
       originalPrompt
@@ -57,8 +38,12 @@ const UPDATE_TASK_MUTATION_WITH_DISTILLED_TASK = gql`
 `;
 
 const UPDATE_TASK_MUTATION = gql`
-  mutation UpdateTask($id: ID!, $status: TaskStatus!) {
-    updateTask(id: $id, status: $status) {
+  mutation UpdateTask(
+    $id: ID!
+    $owner: String!
+    $status: TaskStatus!
+  ) {
+    updateTask(id: $id, owner: $owner, status: $status) {
       id
       owner
       originalPrompt
@@ -70,7 +55,7 @@ const UPDATE_TASK_MUTATION = gql`
 
 export const lambdaHandler = async (event: any): Promise<void> => {
   console.log(event);
-  const { taskId, originalPrompt } = event;
+  const { taskId, owner, originalPrompt } = event;
 
   try {
     console.log(
@@ -80,6 +65,7 @@ export const lambdaHandler = async (event: any): Promise<void> => {
       mutation: UPDATE_TASK_MUTATION,
       variables: {
         id: taskId,
+        owner,
         status: TaskStatus.PROCESSING,
       },
     });
@@ -113,6 +99,7 @@ export const lambdaHandler = async (event: any): Promise<void> => {
       mutation: UPDATE_TASK_MUTATION_WITH_DISTILLED_TASK,
       variables: {
         id: taskId,
+        owner,
         status: TaskStatus.COMPLETED,
         distilledTask: distilledTask,
       },
@@ -127,6 +114,7 @@ export const lambdaHandler = async (event: any): Promise<void> => {
       mutation: UPDATE_TASK_MUTATION,
       variables: {
         id: taskId,
+        owner,
         status: TaskStatus.ERROR,
       },
     });

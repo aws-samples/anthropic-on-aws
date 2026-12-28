@@ -44,7 +44,6 @@ export class AnthropicMetaPromptGenerator extends Stack {
       tasksTable: dynamoDbResources.tasksTable,
       promptGeneratorLambda: infrastructure.promptGeneratorLambda,
       taskDistillerLambda: infrastructure.taskDistillerLambda,
-      authenticatedRole: cognitoResources.authenticatedRole,
       userPool: cognitoResources.userPool,
     });
 
@@ -52,19 +51,10 @@ export class AnthropicMetaPromptGenerator extends Stack {
       'APPSYNC_ENDPOINT',
       appSyncResources.graphQlApi.graphqlUrl,
     );
-    infrastructure.promptGeneratorLambda.addEnvironment(
-      'APPSYNC_API_KEY',
-      appSyncResources.graphQlApi.apiKey!,
-    );
 
     infrastructure.taskDistillerLambda.addEnvironment(
       'APPSYNC_ENDPOINT',
       appSyncResources.graphQlApi.graphqlUrl,
-    );
-
-    infrastructure.taskDistillerLambda.addEnvironment(
-      'APPSYNC_API_KEY',
-      appSyncResources.graphQlApi.apiKey!,
     );
 
     new StateMachineResources(this, 'StateMachineResources', {
@@ -80,7 +70,6 @@ export class AnthropicMetaPromptGenerator extends Stack {
       userPoolClient: cognitoResources.userPoolClient,
       userPoolRegion: cognitoResources.userPoolRegion,
       identityPool: cognitoResources.identityPool,
-      graphQlApiKey: appSyncResources.graphQlApi.apiKey!,
     });
 
     new CfnOutput(this, 'siteBucket', { value: site.siteBucket.bucketName });

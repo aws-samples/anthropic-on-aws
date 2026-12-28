@@ -1,45 +1,26 @@
 import Anthropic from '@anthropic-ai/sdk';
-import {
-  ApolloClient,
-  InMemoryCache,
-  gql,
-  createHttpLink,
-} from '@apollo/client';
-import { setContext } from '@apollo/client/link/context';
+import { gql } from '@apollo/client';
 import { promptTemplate } from './prompt';
 import { typeDefs } from './typeDefs';
+import { createAppSyncClient } from '../shared/appSyncClient';
 
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
-const APPSYNC_ENDPOINT = process.env.APPSYNC_ENDPOINT;
-const APPSYNC_API_KEY = process.env.APPSYNC_API_KEY;
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL;
 
 const anthropic = new Anthropic({
   apiKey: ANTHROPIC_API_KEY,
 });
 
-const httpLink = createHttpLink({
-  uri: APPSYNC_ENDPOINT,
-});
-
-const authLink = setContext((_, { headers }) => {
-  return {
-    headers: {
-      ...headers,
-      'x-api-key': APPSYNC_API_KEY,
-    },
-  };
-});
-
-const apolloClient = new ApolloClient({
-  link: authLink.concat(httpLink),
-  cache: new InMemoryCache(),
-  typeDefs: typeDefs,
-});
+const apolloClient = createAppSyncClient(typeDefs);
 
 const UPDATE_PROMPT_MUTATION_WITH_PROMPT = gql`
-  mutation UpdatePrompt($id: ID!, $status: PromptStatus!, $prompt: String) {
-    updatePrompt(id: $id, status: $status, prompt: $prompt) {
+  mutation UpdatePrompt(
+    $id: ID!
+    $owner: String!
+    $status: PromptStatus!
+    $prompt: String
+  ) {
+    updatePrompt(id: $id, owner: $owner, status: $status, prompt: $prompt) {
       id
       owner
       prompt
@@ -51,8 +32,12 @@ const UPDATE_PROMPT_MUTATION_WITH_PROMPT = gql`
 `;
 
 const UPDATE_PROMPT_MUTATION = gql`
-  mutation UpdatePrompt($id: ID!, $status: PromptStatus!) {
-    updatePrompt(id: $id, status: $status) {
+  mutation UpdatePrompt(
+    $id: ID!
+    $owner: String!
+    $status: PromptStatus!
+  ) {
+    updatePrompt(id: $id, owner: $owner, status: $status) {
       id
       owner
       prompt
@@ -65,7 +50,7 @@ const UPDATE_PROMPT_MUTATION = gql`
 
 export const lambdaHandler = async (event: any): Promise<void> => {
   console.log(event);
-  const { promptId, task, variables = [] } = event;
+  const { promptId, owner, task, variables = [] } = event;
 
   try {
     console.log(
@@ -75,6 +60,7 @@ export const lambdaHandler = async (event: any): Promise<void> => {
       mutation: UPDATE_PROMPT_MUTATION,
       variables: {
         id: promptId,
+        owner,
         status: 'GENERATING',
       },
     });
@@ -118,6 +104,7 @@ export const lambdaHandler = async (event: any): Promise<void> => {
       mutation: UPDATE_PROMPT_MUTATION_WITH_PROMPT,
       variables: {
         id: promptId,
+        owner,
         status: 'GENERATED',
         prompt: generatedPrompt,
       },
@@ -133,6 +120,7 @@ export const lambdaHandler = async (event: any): Promise<void> => {
       mutation: UPDATE_PROMPT_MUTATION,
       variables: {
         id: promptId,
+        owner,
         status: 'ERROR',
       },
     });

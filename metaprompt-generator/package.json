@@ -34,7 +34,10 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.25.1",
     "@apollo/client": "^3.11.4",
+    "@aws-crypto/sha256-js": "^5.2.0",
     "@aws-sdk/client-sfn": "^3.624.0",
+    "@aws-sdk/credential-provider-node": "^3.658.1",
+    "@smithy/signature-v4": "^4.1.4",
     "@types/aws-lambda": "^8.10.143",
     "@types/fs-extra": "^11.0.4",
     "@types/uuid": "^9.0.8",
