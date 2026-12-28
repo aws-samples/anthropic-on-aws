@@ -32,7 +32,7 @@ Because the `requestHandler` Lambda function is just acting as the front end for
 ```typescript
 const params = {
   stateMachineArn,
-  input: JSON.stringify({ task, variables }),
+  input: JSON.stringify({ promptId, owner, task, variables }),
 };
 
 const command = new StartExecutionCommand(params);
@@ -44,7 +44,7 @@ return createApiResponse({
 });
 ```
 
-The core functionality is to start the state machine and return a response to the API Gateway and React application.
+The core functionality is to start the state machine and return a response to the API Gateway and React application. The `owner` is the caller's Cognito user ID (`sub`) taken from the API Gateway Cognito authorizer, never from the request body, so a user can only start generation for their own prompts.
 
 ## State Machine
 
@@ -146,16 +146,28 @@ function extractPrompt(metapromptResponse: string): string {
 
 Finally, with our generated prompt, we will use the Apollo client to `updatePrompt` into the GraphQL database.
 
+The Lambda calls AppSync with its IAM role (SigV4 signed requests, see `src/resources/shared/appSyncClient.ts`) rather than an API key. `updatePrompt` and `updateTask` only accept IAM callers, and their resolvers only update an existing record whose `owner` matches.
+
 ```typescript
 const generatedResponse = await apolloClient.mutate({
   mutation: UPDATE_PROMPT_MUTATION_WITH_PROMPT,
   variables: {
     id: promptId,
+    owner,
     status: 'GENERATED',
     prompt: generatedPrompt,
   },
 });
 ```
+
+## Authorization
+
+Every prompt and task belongs to the Cognito user that created it, and AppSync enforces this on every operation:
+
+- End users authenticate with Cognito User Pools. Queries, deletes and subscriptions are scoped to the caller's own `sub`; reading another user's record returns `null` and subscribing to another user's updates is rejected.
+- The generator Lambdas use IAM auth and are each granted only the single mutation they call. There is no AppSync API key.
+
+> **Upgrading an existing deployment:** the AppSync API key has been removed. Anything outside this sample that called `updatePrompt` or `updateTask` with the API key must switch to IAM (SigV4) auth and pass the record's `owner`.
 
 ## React Client
 

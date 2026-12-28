@@ -1,1 +1,10 @@
+#if($ctx.error)
+  $util.error($ctx.error.message, $ctx.error.type)
+#end
+## Users may only read their own records. The `owner` argument is ignored;
+## ownership is always the caller's Cognito identity. A non-owner gets null,
+## the same as a missing record, so existence is not disclosed.
+#if($ctx.result && $ctx.result.owner != $ctx.identity.sub)
+  #return
+#end
 $util.toJson($ctx.result)

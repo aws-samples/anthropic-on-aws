@@ -1,3 +1,8 @@
+## Only the backend Lambdas (IAM) may call this mutation (see schema). The
+## owner argument is the Cognito identity captured by the API Gateway
+## authorizer when generation was requested; the condition ensures the record
+## exists and belongs to that user, so an update can never create a record or
+## modify another user's record.
 {
   "version": "2017-02-28",
   "operation": "UpdateItem",
@@ -52,5 +57,14 @@
     #if(!$expValues.isEmpty())
       ,"expressionValues": $utils.toJson($expValues)
     #end
+  },
+  "condition": {
+    "expression": "attribute_exists(id) AND #owner = :owner",
+    "expressionNames": {
+      "#owner": "owner"
+    },
+    "expressionValues": {
+      ":owner": $util.dynamodb.toDynamoDBJson($ctx.args.owner)
+    }
   }
 }

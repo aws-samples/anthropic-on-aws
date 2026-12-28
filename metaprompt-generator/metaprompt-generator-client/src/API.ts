@@ -60,6 +60,7 @@ export type PutPromptMutation = {
 
 export type UpdatePromptMutationVariables = {
   id: string,
+  owner: string,
   prompt?: string | null,
   updatedPrompt?: string | null,
   task?: string | null,
@@ -115,6 +116,7 @@ export type PutTaskMutation = {
 
 export type UpdateTaskMutationVariables = {
   id: string,
+  owner: string,
   distilledTask?: string | null,
   status?: TaskStatus | null,
 };

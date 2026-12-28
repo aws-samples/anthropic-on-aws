@@ -37,7 +37,18 @@ export class Infrastructure extends Construct {
       ],
     });
 
-    const generatorRole = new Role(this, 'promptGeneratorRole', {
+    // Each generator Lambda has its own role so it can only call the single
+    // AppSync mutation it needs (granted in appSync.ts).
+    const promptGeneratorRole = new Role(this, 'promptGeneratorRole', {
+      assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
+      managedPolicies: [
+        ManagedPolicy.fromAwsManagedPolicyName(
+          'service-role/AWSLambdaBasicExecutionRole',
+        ),
+      ],
+    });
+
+    const taskDistillerRole = new Role(this, 'taskDistillerRole', {
       assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
       managedPolicies: [
         ManagedPolicy.fromAwsManagedPolicyName(
@@ -55,7 +66,7 @@ export class Infrastructure extends Construct {
         architecture: Architecture.ARM_64,
         handler: 'lambdaHandler',
         timeout: Duration.minutes(5),
-        role: generatorRole,
+        role: promptGeneratorRole,
         environment: {
           ANTHROPIC_API_KEY: props.anthropicKey,
           ANTHROPIC_MODEL: props.anthropicModel,
@@ -69,7 +80,7 @@ export class Infrastructure extends Construct {
       architecture: Architecture.ARM_64,
       handler: 'lambdaHandler',
       timeout: Duration.minutes(5),
-      role: generatorRole,
+      role: taskDistillerRole,
       environment: {
         ANTHROPIC_API_KEY: props.anthropicKey,
         ANTHROPIC_MODEL: props.anthropicModel,

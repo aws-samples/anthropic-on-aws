@@ -24,7 +24,6 @@ interface SiteProps {
   userPoolRegion: string;
   identityPool: CfnIdentityPool;
   graphQlUrl: string;
-  graphQlApiKey: string;
 }
 export class Site extends Construct {
   public readonly siteBucket: Bucket;
@@ -84,7 +83,6 @@ export class Site extends Construct {
       userPoolClientId: props.userPoolClient.userPoolClientId,
       identityPoolId: props.identityPool.ref,
       graphQlUrl: props.graphQlUrl,
-      // graphQlApiKey: props.graphQlApiKey,
     };
 
     new BucketDeployment(this, 'DeployBucket', {

@@ -17,8 +17,6 @@ export const AmplifyConfig: ResourcesConfig = {
         GraphQL: {
             endpoint: config.graphQlUrl,
             defaultAuthMode: 'userPool',
-            // defaultAuthMode: 'apiKey',
-            // apiKey: config.graphQlApiKey,
         },
     },
 };
