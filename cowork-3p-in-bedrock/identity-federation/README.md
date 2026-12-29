@@ -357,14 +357,24 @@ No corporate IdP is involved. Every user on every device calls Bedrock with the 
 
 ### Create the API key
 
-You can generate an API key from the Amazon Bedrock console (API keys page) or programmatically.
+You can generate an API key from the Amazon Bedrock console (API keys page) or programmatically. A key generated in the console belongs to an IAM user that has the AWS managed policy `AmazonBedrockLimitedAccess` attached by default. The commands below create the IAM user with the scoped policy from this guide instead.
+
+Before you run them, save the policy from [IAM policy reference](#iam-policy-reference) as `cowork-bedrock-policy.json` in the current directory.
 
 ```bash
 aws iam create-user --user-name cowork-bedrock-user
 
-aws iam attach-user-policy \
+# Bedrock permissions from the IAM policy reference
+aws iam put-user-policy \
   --user-name cowork-bedrock-user \
-  --policy-arn arn:aws:iam::aws:policy/AmazonBedrockLimitedAccess
+  --policy-name CoworkBedrockAccess \
+  --policy-document file://cowork-bedrock-policy.json
+
+# Permission to call Bedrock with an API key
+aws iam put-user-policy \
+  --user-name cowork-bedrock-user \
+  --policy-name CoworkBedrockApiKey \
+  --policy-document '{"Version":"2012-10-17","Statement":[{"Sid":"UseBedrockApiKey","Effect":"Allow","Action":"bedrock:CallWithBearerToken","Resource":"*"}]}'
 
 aws iam create-service-specific-credential \
   --user-name cowork-bedrock-user \
@@ -451,6 +461,8 @@ The following least-privilege policy grants only the Bedrock actions Cowork need
 ```
 
 > **Note:** The `InvokeModel` statement intentionally has no `aws:RequestedRegion` condition. Cross-region inference profiles (`us.*`, `eu.*`, `global.*`) route requests to any region within the prefix group; a region condition would break these profiles.
+
+> **Path 3:** The IAM user behind the API key also needs `bedrock:CallWithBearerToken`, which the Path 3 commands add as a second inline policy. See [Control permissions for generating and using Amazon Bedrock API keys](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-permissions.html).
 
 ## Security posture side by side
 
