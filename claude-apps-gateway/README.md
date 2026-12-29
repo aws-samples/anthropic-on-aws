@@ -113,7 +113,7 @@ The gateway uses **global** cross-region inference profiles (e.g., `global.anthr
 
 ### 4. Claude Code versions: one pin, two axes
 
-**This example is built and validated on Claude Code `2.1.345`.** That single version is the
+**This example is built and validated on Claude Code `2.1.352`.** That single version is the
 gateway server: it sets `CLAUDE_VERSION` in [`cdk/scripts/setup.sh`](cdk/scripts/setup.sh) and
 `claudeVersion` in [`cdk/bin/app.ts`](cdk/bin/app.ts), drives the binary download, and is baked
 into the container image. Everything documented in this README describes that version's
@@ -145,6 +145,7 @@ server pin can't deliver, so it's worth telling a fleet about:
 | **v2.1.327** | On Linux, Claude Code no longer sometimes drops back to the shell while it restarts itself at startup, such as after the first sign-in to a gateway |
 | **v2.1.330** | Subagent progress summaries in terminal sessions signed in to a gateway are written from short notes instead of the whole conversation, using far fewer tokens |
 | **v2.1.332** | Better recovery for long conversations that hit a request size limit in a proxy or gateway (the gateway's own is `limits.max_request_bytes`, 32 MiB by default), where every message and `/compact` failed with `413` |
+| **v2.1.352** | Sessions default to the newest Opus and Sonnet the gateway offers (in this example's catalog, `claude-opus-5` and `claude-sonnet-5`) instead of Opus 4.7 and Sonnet 4.6, which the catalog doesn't list, and `/model` shows the Opus, Sonnet and Haiku versions the gateway offers. A server-managed `autoCompactWindow` is no longer ignored when a session starts without cached managed settings, and plugins enabled by server-managed settings load with their MCP servers, skills and agents in VS Code and the desktop app when those settings aren't cached yet |
 
 **Two client versions to skip.** **2.1.265** made the undocumented `CLAUDE_CODE_USE_GATEWAY`
 variable force Cloud-gateway sign-in on its own, so machines that set it alongside an API key,
